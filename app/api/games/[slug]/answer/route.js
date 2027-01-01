@@ -8,6 +8,7 @@ import {
   requireStudent,
 } from "@/lib/api";
 import { COINS_PER_CORRECT, XP_PER_CORRECT } from "@/lib/games";
+import { hasQuestionTimedOut } from "@/lib/quiz-rules";
 
 export const POST = apiHandler(async (request, { params }) => {
   const user = await requireStudent();
@@ -58,11 +59,22 @@ export const POST = apiHandler(async (request, { params }) => {
     return Response.json(buildPayload(existing));
   }
 
+  const expectedQuestionId = run.questionIds[run.answers.length];
+  if (String(expectedQuestionId) !== questionId) {
+    throw new ApiError("Answer the questions in the order they appear.", 409);
+  }
+
+  const questionStartedAt = run.answers.length
+    ? new Date(run.currentQuestionStartedAt || run.answers[run.answers.length - 1].answeredAt).getTime()
+    : new Date(run.currentQuestionStartedAt || run.startedAt).getTime();
+  const timedOut = hasQuestionTimedOut(questionStartedAt);
+
   const numericIndex = Number(body.selectedIndex);
-  const selectedIndex =
+  const submittedIndex =
     Number.isInteger(numericIndex) && numericIndex >= -1 && numericIndex <= 3
       ? numericIndex
       : -1;
+  const selectedIndex = timedOut ? -1 : submittedIndex;
   const correct = selectedIndex === question.correctIndex;
   const xp = correct ? XP_PER_CORRECT : 0;
   const coins = correct ? COINS_PER_CORRECT : 0;
@@ -85,6 +97,7 @@ export const POST = apiHandler(async (request, { params }) => {
           answeredAt: new Date(),
         },
       },
+      $set: { currentQuestionStartedAt: null },
     },
     { returnDocument: "after" },
   );

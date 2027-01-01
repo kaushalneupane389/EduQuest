@@ -238,19 +238,37 @@ export default function QuizPlayer() {
     }
   }, [slug, runId, router]);
 
-  const handleNext = () => {
+  const handleNext = async () => {
     if (advancingRef.current || finishing || !session) return;
     advancingRef.current = true;
 
     if (!isLastQuestion) {
-      setCurrentIndex((value) => value + 1);
-      setSelectedIndex(null);
-      setFeedback(null);
-      setSubmitError("");
-      setTimeLeft(session.timePerQuestion);
-      submittedRef.current = false;
-      advancingRef.current = false;
-      playSound("click");
+      try {
+        await apiFetch(`/api/games/${slug}/next`, {
+          method: "POST",
+          body: { runId, questionId: session.questions[currentIndex + 1].id },
+        });
+        setCurrentIndex((value) => value + 1);
+        setSelectedIndex(null);
+        setFeedback(null);
+        setSubmitError("");
+        setTimeLeft(session.timePerQuestion);
+        submittedRef.current = false;
+        playSound("click");
+      } catch (error) {
+        if (error.status === 401) {
+          router.replace("/");
+          return;
+        }
+        if ([404, 409, 410].includes(error.status)) {
+          setLoadError({ message: error.message, status: error.status });
+          setPhase("error");
+          return;
+        }
+        setSubmitError(error.message || "We couldn't open the next question. Please try again.");
+      } finally {
+        advancingRef.current = false;
+      }
       return;
     }
 

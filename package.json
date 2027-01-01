@@ -10,6 +10,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "test": "node --test",
     "seed": "node --env-file=.env.local scripts/seed.mjs",
     "migrate:guest-index": "node --env-file=.env.local scripts/migrate-guest-index.mjs",
     "guests:cleanup": "node --env-file=.env.local scripts/cleanup-guests.mjs",

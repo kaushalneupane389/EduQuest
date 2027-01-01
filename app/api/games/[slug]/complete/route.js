@@ -9,8 +9,6 @@ import {
 } from "@/lib/api";
 import { serializeUser } from "@/lib/auth";
 import {
-  COINS_PER_CORRECT,
-  PERFECT_BONUS_XP,
   XP_PER_CORRECT,
   getGame,
   getPassMark,
@@ -18,6 +16,8 @@ import {
   getStage,
 } from "@/lib/games";
 import { evaluateNewBadges } from "@/lib/progress";
+import { getStageRewards } from "@/lib/quiz-rules";
+import mongoose from "mongoose";
 
 export const POST = apiHandler(async (request, { params }) => {
   const user = await requireStudent();
@@ -58,10 +58,24 @@ export const POST = apiHandler(async (request, { params }) => {
     );
   }
 
+  const dbSession = await mongoose.startSession();
+  let responseResult;
   try {
+    await dbSession.withTransaction(async () => {
     const stageId = run.stage;
     const stageMeta = getStage(slug, stageId);
     if (!stageMeta) throw new ApiError("That stage does not exist.", 404);
+
+    const beforeProgress = await Progress.findOne({
+      userId: user.id,
+      gameSlug: slug,
+    }).session(dbSession);
+    const previousUnlocked = beforeProgress?.unlockedStage || 1;
+    const alreadyPassed = Boolean(
+      beforeProgress?.stages?.some(
+        (item) => Number(item.stage) === stageId && item.completedAt,
+      ),
+    );
 
     const totalQuestions = run.questionIds.length;
     const correctCount = run.answers.filter((answer) => answer.correct).length;
@@ -73,19 +87,13 @@ export const POST = apiHandler(async (request, { params }) => {
       : 0;
     const score = correctCount * XP_PER_CORRECT;
     const stars = getStarsForScore(correctCount, totalQuestions);
-    const xpEarned =
-      correctCount * XP_PER_CORRECT + (perfect ? PERFECT_BONUS_XP : 0);
-    const coinsEarned = correctCount * COINS_PER_CORRECT;
+    const rewards = getStageRewards({ passed, alreadyPassed, correctCount, perfect });
+    const xpEarned = rewards.xp;
+    const coinsEarned = rewards.coins;
     const durationRaw = Number(body.durationSec);
     const durationSec = Number.isFinite(durationRaw)
       ? Math.max(0, Math.min(7200, Math.round(durationRaw)))
       : 0;
-
-    const beforeProgress = await Progress.findOne({
-      userId: user.id,
-      gameSlug: slug,
-    });
-    const previousUnlocked = beforeProgress?.unlockedStage || 1;
 
     let progress = beforeProgress;
     if (!progress) {
@@ -122,19 +130,19 @@ export const POST = apiHandler(async (request, { params }) => {
       ? Math.max(previousUnlocked, Math.min(stageId + 1, game.stages.length))
       : previousUnlocked;
     progress.unlockedStage = newUnlocked;
-    await progress.save();
+    await progress.save({ session: dbSession });
 
     const updatedUser = await User.findByIdAndUpdate(
       user.id,
       {
-        $inc: { xp: xpEarned, coins: coinsEarned, totalScore: score },
+        $inc: { xp: xpEarned, coins: coinsEarned, totalScore: rewards.score },
         $set: { lastActiveAt: new Date() },
       },
       { returnDocument: "after" },
-    ).lean();
+    ).session(dbSession).lean();
     if (!updatedUser) throw new ApiError("Account not found.", 404);
 
-    const progressDocs = await Progress.find({ userId: user.id }).lean();
+    const progressDocs = await Progress.find({ userId: user.id }).session(dbSession).lean();
     const newBadges = evaluateNewBadges({
       existingBadgeIds: (updatedUser.badges || []).map((badge) => badge.id),
       gameSlug: slug,
@@ -152,10 +160,10 @@ export const POST = apiHandler(async (request, { params }) => {
         user.id,
         { $push: { badges: { $each: newBadges } } },
         { returnDocument: "after" },
-      ).lean();
+      ).session(dbSession).lean();
     }
 
-    await Attempt.create({
+    await Attempt.create([{
       userId: user.id,
       gameSlug: slug,
       stage: stageId,
@@ -168,10 +176,10 @@ export const POST = apiHandler(async (request, { params }) => {
       coinsEarned,
       stars,
       durationSec,
-    });
+    }], { session: dbSession });
 
     // Used by the "Save my progress" prompt shown after a guest's first quest.
-    const attemptCount = await Attempt.countDocuments({ userId: user.id });
+    const attemptCount = await Attempt.countDocuments({ userId: user.id }).session(dbSession);
 
     const newlyUnlocked =
       passed && stageId < game.stages.length && previousUnlocked < stageId + 1;
@@ -203,17 +211,23 @@ export const POST = apiHandler(async (request, { params }) => {
       user: serializeUser(finalUser),
     };
 
-    run.status = "completed";
-    run.completedAt = new Date();
-    run.result = result;
-    await run.save();
+    const finish = await QuizRun.updateOne(
+      { _id: runId, userId: user.id, status: "processing" },
+      { $set: { status: "completed", completedAt: new Date(), result } },
+      { session: dbSession },
+    );
+    if (finish.modifiedCount !== 1) throw new Error("Could not finalize quiz run.");
+    responseResult = result;
+    });
 
-    return Response.json(result);
+    return Response.json(responseResult);
   } catch (error) {
     await QuizRun.updateOne(
       { _id: runId, userId: user.id, status: "processing" },
       { $set: { status: "in_progress" } },
     ).catch(() => {});
     throw error;
+  } finally {
+    await dbSession.endSession();
   }
 });

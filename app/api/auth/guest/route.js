@@ -20,7 +20,7 @@ export const POST = apiHandler(async (request) => {
     return Response.json({ user: current, resumed: true });
   }
 
-  const limit = rateLimit(`guest:${getClientKey(request)}`, {
+  const limit = await rateLimit(`guest:${getClientKey(request)}`, {
     limit: 30,
     windowMs: 10 * 60_000,
   });

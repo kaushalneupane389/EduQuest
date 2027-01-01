@@ -15,7 +15,7 @@ Built with **Next.js 16 (App Router)** and **MongoDB Atlas (Mongoose)**, with a 
 - **Adventure map** — an illustrated trail of stage nodes (completed ✓, ready to play, locked 🔒) on desktop and tablet, and a friendly trail list on phones.
 - **Timed quiz play** — 4 questions per quest, 30 seconds each, instant feedback with a short explanation, gentle sound effects (can be muted), and a leave-confirmation dialog.
 - **Results screen** with stars, score, XP/coins earned, newly unlocked badges, and a "next stage" shortcut.
-- **Leaderboard** with Students / Teachers / Class tabs, a top-3 podium, and "your position" strip.
+- **Leaderboard** with Students / Class tabs, a top-3 podium, and "your position" strip.
 - **Progress Report** with an accuracy donut, recent activity feed, world progress, and badge collection.
 - **Settings** for avatar, display name, password, and sound.
 
@@ -57,17 +57,19 @@ npm install
 
 ### 2. Configure environment variables
 
-Copy `.env.example` to `.env.local` and fill in your values:
+Copy the included `.env.example` to `.env.local` and fill in your values:
 
 ```bash
 MONGODB_URI="mongodb+srv://<user>:<password>@<cluster>.mongodb.net"
 MONGODB_DB="eduquest"
 SESSION_SECRET="replace-with-a-long-random-string-at-least-32-chars"
+DEMO_TEACHER_PASSWORD="choose-a-private-local-demo-password"
 ```
 
 - `MONGODB_URI` — your MongoDB Atlas connection string.
 - `MONGODB_DB` — database name (defaults to `eduquest`).
 - `SESSION_SECRET` — any random string of **at least 32 characters** (for example `openssl rand -hex 48`). The app refuses to create sessions without it.
+- `DEMO_TEACHER_PASSWORD` — optional, used only by `npm run seed` to set a password on seeded teacher demo accounts. Leave it unset for production seeding.
 
 > `.env.local` is git-ignored. Never commit real credentials.
 
@@ -92,9 +94,9 @@ npm run start    # serve the production build → http://localhost:3000
 | Role | Email | Password |
 | --- | --- | --- |
 | Student | `alex@eduquest.app` | `Quest1234!` |
-| Teacher | `teacher@eduquest.app` | `Teach1234!` |
+| Teacher | `teacher@eduquest.app` | Set `DEMO_TEACHER_PASSWORD` locally before seeding |
 
-The login screen has one-tap **Student demo** and **Teacher demo** buttons that fill these in. Other seeded students (`emma@eduquest.app`, `noah@eduquest.app`, …) share the student password and exist to populate the leaderboard.
+Other seeded students (`emma@eduquest.app`, `noah@eduquest.app`, ...) share the student password and populate the leaderboard. Seeded teacher accounts have no usable password unless `DEMO_TEACHER_PASSWORD` is set. Do not seed demo credentials into a real deployment.
 
 ### Guest mode
 
@@ -136,7 +138,7 @@ npm run guests:cleanup:run    # actually delete them, with their progress/attemp
 | Stars | 3 = 100%, 2 = 75%+, 1 = 50%+ |
 | Level | 1 level per 500 XP |
 
-Passing a stage unlocks the next one. A quest run is created server-side with a 2-hour expiry (cleaned up automatically by a MongoDB TTL index); answers are graded on the server and idempotent, and completing a quest is atomic so a refresh or double-click can never award XP twice.
+Passing a stage unlocks the next one. Each question's 30-second limit is enforced by the server using server-recorded answer timestamps. A run expires after 2 hours (cleaned up automatically by a MongoDB TTL index). The first passing attempt for a stage earns XP, coins, and leaderboard score; failed attempts and replays of passed stages do not add rewards. Completion writes use a MongoDB transaction, so the database must support transactions (MongoDB Atlas or a replica set).
 
 Badges are awarded for milestones such as a first quest, a perfect score, clearing a whole world, reaching level 5, and collecting 200 coins.
 
@@ -150,7 +152,7 @@ app/
   (app)/                     Authenticated shell (sidebar, topbar, mobile nav)
     dashboard/               Student dashboard or teacher dashboard (by role)
     games/                   Adventure hub and game detail (stage map)
-    leaderboard/             Students / Teachers / Class leaderboards
+    leaderboard/             Student and class leaderboards
     progress/                Student progress report or teacher class report
     settings/                Profile, password, sound
     teacher/questions/       Teacher question manager
@@ -173,8 +175,8 @@ public/images/               Original illustrations (hero, worlds, 404 owl)
 | `GET/PATCH /api/me` · `POST /api/me/password` | Current user, profile edits, password change |
 | `GET /api/dashboard` · `GET /api/progress` | Student home and report data |
 | `GET /api/games` · `GET /api/games/[slug]` | Game catalog and stage map state |
-| `POST /api/games/[slug]/start` · `answer` · `complete` | Quiz run lifecycle |
-| `GET /api/leaderboard?scope=students\|teachers\|class` | Leaderboards |
+| `POST /api/games/[slug]/start` · `answer` · `next` · `complete` | Quiz run lifecycle |
+| `GET /api/leaderboard?scope=students\|class` | Student and class leaderboards |
 | `GET /api/teacher/overview` · `reports` | Teacher dashboard and class report |
 | `GET/POST /api/teacher/questions` · `PATCH/DELETE /api/teacher/questions/[id]` | Question bank management |
 | `GET /api/health` | Health check (app + database) |
@@ -189,7 +191,7 @@ public/images/               Original illustrations (hero, worlds, 404 owl)
 - In production (`NODE_ENV=production`) the cookie is marked `Secure`, so serve the app over HTTPS.
 - Students can only read and answer their own quiz runs; teacher endpoints require the `teacher` role.
 - Guests have no email or password; `email` is unique only among real accounts via a **partial
-  unique index** (`scripts/migrate-guest-index.mjs`). Guest creation is rate limited per IP.
+  unique index** (`scripts/migrate-guest-index.mjs`). Auth and guest endpoints use MongoDB-backed rate limits shared between app instances.
 
 ---
 
@@ -198,18 +200,14 @@ public/images/               Original illustrations (hero, worlds, 404 owl)
 1. Push the repository to GitHub/GitLab.
 2. Import it into Vercel (or any Node.js host that supports Next.js 16).
 3. Add `MONGODB_URI`, `MONGODB_DB`, and `SESSION_SECRET` to the project's environment variables.
-4. Run `npm run seed` once against your production database (locally with the production `MONGODB_URI`, or from a one-off job).
+4. Apply the application setup and question data through your deployment process. If you run `npm run seed`, leave `DEMO_TEACHER_PASSWORD` unset in production.
 5. In MongoDB Atlas → **Network Access**, allow your host's outbound IPs (or `0.0.0.0/0` for serverless platforms).
 
 ---
 
-## 🧪 Verification
+## Verification
 
-The app was tested end-to-end in both `next dev` and `next start`:
-
-- Production build completes with no errors or warnings; all 27 routes compile.
-- 70+ automated checks cover login/signup/logout, session revocation, role guards, the full quiz lifecycle (start → answer → idempotent re-answer → complete → idempotent complete), leaderboards, teacher CRUD, validation errors, 404 handling, and protected-route redirects.
-- Screenshots were reviewed at 360 px, 390 px, 820 px, 1180 px, and 1440 px widths with zero console errors, zero failed requests, and no horizontal overflow on any page.
+Run `npm test` to execute the automated Node.js checks. They cover the server-side question deadline and one-time stage rewards. API and database flows need a configured MongoDB instance for integration testing.
 
 ---
 

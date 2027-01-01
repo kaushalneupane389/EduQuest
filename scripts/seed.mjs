@@ -8,7 +8,6 @@ import {
   DEMO_STUDENTS,
   DEMO_STUDENT_PASSWORD,
   DEMO_TEACHERS,
-  DEMO_TEACHER_PASSWORD,
   SEED_QUESTIONS,
 } from "../lib/seed-data.js";
 
@@ -43,7 +42,9 @@ async function run() {
   ]);
 
   const studentHash = await bcrypt.hash(DEMO_STUDENT_PASSWORD, 10);
-  const teacherHash = await bcrypt.hash(DEMO_TEACHER_PASSWORD, 10);
+  const teacherHash = process.env.DEMO_TEACHER_PASSWORD
+    ? await bcrypt.hash(process.env.DEMO_TEACHER_PASSWORD, 10)
+    : null;
 
   const teacherDocs = [];
   for (const [index, teacher] of DEMO_TEACHERS.entries()) {
@@ -53,7 +54,7 @@ async function run() {
         $set: {
           name: teacher.name,
           email: teacher.email,
-          passwordHash: teacherHash,
+          ...(teacherHash ? { passwordHash: teacherHash } : {}),
           role: "teacher",
           grade: "Faculty",
           avatar: teacher.avatar,
@@ -67,6 +68,7 @@ async function run() {
           lastActiveAt: daysAgo(index, 1),
         },
         $setOnInsert: { createdAt: daysAgo(90 - index * 5) },
+        ...(teacherHash ? {} : { $unset: { passwordHash: 1 } }),
       },
       { upsert: true, returnDocument: "after", setDefaultsOnInsert: true },
     ).lean();
@@ -183,7 +185,11 @@ async function run() {
   console.log("");
   console.log("Demo accounts");
   console.log(`  Student: alex@eduquest.app / ${DEMO_STUDENT_PASSWORD}`);
-  console.log(`  Teacher: teacher@eduquest.app / ${DEMO_TEACHER_PASSWORD}`);
+  console.log(
+    teacherHash
+      ? "  Teacher demo account uses DEMO_TEACHER_PASSWORD."
+      : "  Teacher demo accounts were seeded without passwords; set DEMO_TEACHER_PASSWORD for local demos.",
+  );
 }
 
 run()

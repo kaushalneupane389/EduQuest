@@ -62,7 +62,8 @@ export const POST = apiHandler(async (request, { params }) => {
   }
 
   const picked = shuffle(pool).slice(0, QUESTIONS_PER_RUN);
-  const expiresAt = new Date(Date.now() + 2 * 60 * 60 * 1000);
+  const startedAt = new Date();
+  const expiresAt = new Date(startedAt.getTime() + 2 * 60 * 60 * 1000);
 
   const run = await QuizRun.create({
     userId: user.id,
@@ -71,6 +72,8 @@ export const POST = apiHandler(async (request, { params }) => {
     questionIds: picked.map((question) => question._id),
     answers: [],
     status: "in_progress",
+    startedAt,
+    currentQuestionStartedAt: startedAt,
     expiresAt,
   });
 

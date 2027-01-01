@@ -19,7 +19,7 @@ export const POST = apiHandler(async (request) => {
     );
   }
 
-  const limit = rateLimit(`password:${getClientKey(request)}:${current.id}`, {
+  const limit = await rateLimit(`password:${getClientKey(request)}:${current.id}`, {
     limit: 6,
     windowMs: 60_000,
   });

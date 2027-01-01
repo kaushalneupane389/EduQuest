@@ -16,7 +16,7 @@ import { upgradeGuestToAccount } from "@/lib/guest-server";
 const EMAIL_TAKEN = "An account with this email already exists. Try logging in instead.";
 
 export const POST = apiHandler(async (request) => {
-  const limit = rateLimit(`signup:${getClientKey(request)}`, {
+  const limit = await rateLimit(`signup:${getClientKey(request)}`, {
     limit: 8,
     windowMs: 60_000,
   });

@@ -27,7 +27,7 @@ export const GET = apiHandler(async (request) => {
   await connectDB();
 
   const scopeParam = new URL(request.url).searchParams.get("scope") || "students";
-  const scope = ["students", "teachers", "class"].includes(scopeParam)
+  const scope = ["students", "class"].includes(scopeParam)
     ? scopeParam
     : "students";
 
@@ -36,12 +36,7 @@ export const GET = apiHandler(async (request) => {
   let label;
   let subtitle;
 
-  if (scope === "teachers") {
-    filter = { role: "teacher", isGuest: { $ne: true } };
-    sort = { xp: -1, totalScore: -1, name: 1 };
-    label = "Star Teachers";
-    subtitle = "Mentors ranked by the points they earn guiding young explorers.";
-  } else if (scope === "class") {
+  if (scope === "class") {
     filter =
       user.role === "student"
         ? { role: "student", grade: user.grade, isGuest: { $ne: true } }
@@ -71,22 +66,12 @@ export const GET = apiHandler(async (request) => {
 
   const eligibleForCurrentUser =
     !user.isGuest &&
-    ((scope === "teachers" && user.role === "teacher") ||
-      (scope === "students" && user.role === "student") ||
+    ((scope === "students" && user.role === "student") ||
       (scope === "class" && user.role === "student"));
 
   if (!currentUserEntry && eligibleForCurrentUser) {
     const aheadFilter =
-      scope === "teachers"
-        ? {
-            ...filter,
-            $or: [
-              { xp: { $gt: user.xp } },
-              { xp: user.xp, totalScore: { $gt: user.totalScore } },
-              { xp: user.xp, totalScore: user.totalScore, name: { $lt: user.name } },
-            ],
-          }
-        : {
+      {
             ...filter,
             $or: [
               { totalScore: { $gt: user.totalScore } },
@@ -118,6 +103,6 @@ export const GET = apiHandler(async (request) => {
     currentUserEntry,
     isGuest: Boolean(user.isGuest),
     total,
-    scoreLabel: scope === "teachers" ? "Mentor points" : "Score",
+    scoreLabel: "Score",
   });
 });

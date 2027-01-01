@@ -22,7 +22,7 @@ export const POST = apiHandler(async (request) => {
   }
 
   const { email, password } = parsed.data;
-  const limit = rateLimit(`login:${getClientKey(request)}:${email}`, {
+  const limit = await rateLimit(`login:${getClientKey(request)}:${email}`, {
     limit: 10,
     windowMs: 60_000,
   });

@@ -4,7 +4,6 @@ import { useCallback, useEffect, useState } from "react";
 import {
   Award,
   Crown,
-  GraduationCap,
   Medal,
   RotateCcw,
   Star,
@@ -18,7 +17,6 @@ import { formatNumber } from "@/lib/games";
 
 const SCOPES = [
   { id: "students", label: "Students", icon: Users },
-  { id: "teachers", label: "Teachers", icon: GraduationCap },
   { id: "class", label: "Class", icon: Award },
 ];
 
@@ -46,7 +44,7 @@ function PodiumCard({ entry, place }) {
         {entry.role === "teacher" ? "Teacher" : entry.grade} · Lv. {entry.level}
       </p>
       <p className="podium-score">{formatNumber(entry.score)}</p>
-      <p className="podium-score-label">{entry.role === "teacher" ? "Mentor points" : "Score"}</p>
+      <p className="podium-score-label">Score</p>
       {entry.isMe ? <span className="you-chip">That&apos;s you!</span> : null}
     </div>
   );
@@ -95,8 +93,7 @@ export default function LeaderboardView() {
       <div className="lb-tabs" role="tablist" aria-label="Leaderboard groups">
         {SCOPES.map((item) => {
           const Icon = item.icon;
-          const label =
-            item.id === "class" && user.role === "teacher" ? "All Classes" : item.label;
+          const label = item.id === "class" && user.role === "teacher" ? "All Classes" : item.label;
           const active = scope === item.id;
           return (
             <button
