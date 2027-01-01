@@ -1,0 +1,112 @@
+/* Settings — moved from globals.css (legacy, replaced screen by screen in Phase 3) */
+.settings-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.settings-card {
+  padding: clamp(1.15rem, 2.4vw, 1.6rem);
+}
+
+.settings-card .card-head {
+  margin-bottom: 1rem;
+}
+
+.settings-inline-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.2rem 0 1rem;
+}
+
+.sound-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0.9rem;
+  border-radius: 18px;
+  background: #f9f8ff;
+  border: 1px solid #efecfb;
+}
+
+.sound-title {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.sound-sub {
+  margin-top: 0.15rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 56px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: #d8d4ec;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.switch.on {
+  background: linear-gradient(135deg, #2bc47b, #12975e);
+  box-shadow: 0 4px 10px rgba(22, 163, 106, 0.25);
+}
+
+.switch-thumb {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(20, 20, 60, 0.2);
+  transition: transform 0.2s cubic-bezier(0.22, 1.2, 0.36, 1);
+}
+
+.switch.on .switch-thumb {
+  transform: translateX(24px);
+}
+
+.account-box {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.75rem;
+  padding: 0.8rem;
+  border-radius: 18px;
+  background: #f9f8ff;
+  border: 1px solid #efecfb;
+}
+
+.account-name {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.account-role {
+  margin-top: 0.1rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.account-note {
+  margin-bottom: 0.95rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}

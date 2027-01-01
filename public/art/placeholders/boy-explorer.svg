@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200" role="img" aria-label="Placeholder for Boy explorer (900 by 1200)">
+  <defs>
+    <pattern id="hatch-boy-explorer" width="32" height="32" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="32" stroke="#c9d2e6" stroke-width="2"/>
+    </pattern>
+  </defs>
+  
+  <rect x="16" y="16" width="868" height="1168" rx="18" fill="none" stroke="#1fa94a" stroke-opacity="0.55" stroke-width="3" stroke-dasharray="26 16"/>
+  <rect x="294" y="25.6" width="312" height="23" rx="11.5" fill="#1fa94a"/>
+  <text x="450" y="41.24" text-anchor="middle" font-family="Verdana, Segoe UI, sans-serif" font-size="12" font-weight="700" letter-spacing="0.96" fill="#ffffff">PLACEHOLDER · CHARACTER CUT-OUT</text>
+  <text x="450" y="597" text-anchor="middle" font-family="Verdana, Segoe UI, sans-serif" font-size="35" font-weight="700" fill="#191850">Boy explorer</text>
+  <text x="450" y="622.5" text-anchor="middle" font-family="Verdana, Segoe UI, sans-serif" font-size="15" font-weight="600" fill="#4c4a7a">boy-explorer.webp · 900×1200</text>
+  <text x="450" y="1176" text-anchor="middle" font-family="Verdana, Segoe UI, sans-serif" font-size="10" font-weight="600" fill="#5c5b82" fill-opacity="0.85">Awaiting generated art · see docs/ART_ASSETS.md</text>
+</svg>

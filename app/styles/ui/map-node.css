@@ -1,0 +1,234 @@
+/* MapNode — a numbered stop on a level map.
+   Component: components/ui/MapNode.jsx
+   States: done (stars + tick) · current (pulsing, "Play now") · locked (padlock + unlock hint) */
+
+.ui-node {
+  --node-size: 76px;
+  --node-fill-1: #3f8cf5;
+  --node-fill-2: var(--blue-600);
+  --node-ring: #ffffff;
+  --node-fg: #ffffff;
+
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  width: max-content;
+  max-width: 190px;
+  color: var(--ink);
+  text-align: center;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ui-node-lg {
+  --node-size: 92px;
+}
+
+.ui-node-circle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--node-size);
+  height: var(--node-size);
+  border-radius: 50%;
+  border: 4px solid var(--node-ring);
+  background: linear-gradient(180deg, var(--node-fill-1) 0%, var(--node-fill-2) 100%);
+  color: var(--node-fg);
+  font-family: var(--font-display);
+  font-size: calc(var(--node-size) * 0.42);
+  font-weight: 600;
+  line-height: 1;
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -5px 0 rgba(0, 0, 0, 0.18),
+    0 6px 0 rgba(16, 14, 54, 0.28),
+    0 14px 22px -8px rgba(16, 14, 54, 0.55);
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.ui-node-number {
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.22);
+}
+
+/* Small tick badge on completed nodes (shape + icon, not colour alone) */
+.ui-node-tick {
+  position: absolute;
+  right: -6px;
+  bottom: -4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  background: var(--gold-500);
+  color: var(--navy-800);
+  box-shadow: 0 2px 4px rgba(16, 14, 54, 0.35);
+}
+
+.ui-node-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  margin-top: -0.35rem;
+  padding: 0.2rem 0.45rem;
+  border-radius: var(--radius-pill);
+  background: rgba(16, 14, 54, 0.78);
+  line-height: 1;
+}
+
+.ui-node-stars .is-on {
+  color: var(--gold-500);
+}
+
+.ui-node-stars .is-off {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.ui-node-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: var(--shadow-soft);
+  line-height: 1.2;
+}
+
+.ui-node-title {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--navy-800);
+}
+
+.ui-node-hint {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  max-width: 22ch;
+}
+
+.ui-node-hint-go {
+  color: var(--blue-600);
+}
+
+/* ── Done ───────────────────────────────────────────────────────────────── */
+.ui-node-done {
+  --node-fill-1: #2bbd5a;
+  --node-fill-2: var(--green-600);
+}
+
+/* ── Current ────────────────────────────────────────────────────────────── */
+.ui-node-current {
+  --node-fill-1: #4b91f7;
+  --node-fill-2: var(--blue-600);
+}
+
+.ui-node-current .ui-node-circle {
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -5px 0 rgba(0, 0, 0, 0.18),
+    0 6px 0 rgba(16, 14, 54, 0.28),
+    0 14px 22px -8px rgba(16, 14, 54, 0.55),
+    0 0 0 0 rgba(255, 200, 61, 0.85);
+  animation: ui-node-pulse 1.9s ease-out infinite;
+}
+
+.ui-node-current .ui-node-circle::before {
+  content: "";
+  position: absolute;
+  inset: -11px;
+  border-radius: 50%;
+  border: 4px solid var(--gold-500);
+  opacity: 0.95;
+  pointer-events: none;
+}
+
+/* ── Locked ─────────────────────────────────────────────────────────────── */
+.ui-node-locked {
+  --node-fill-1: #aab0c8;
+  --node-fill-2: #7f86a3;
+  --node-ring: #eef0f8;
+}
+
+.ui-node-locked .ui-node-circle {
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.14),
+    0 5px 0 rgba(16, 14, 54, 0.18);
+}
+
+.ui-node-locked .ui-node-title {
+  color: var(--ink-soft);
+}
+
+/* ── Interaction ────────────────────────────────────────────────────────── */
+a.ui-node:hover .ui-node-circle,
+button.ui-node:hover .ui-node-circle {
+  transform: translateY(-3px) scale(1.03);
+}
+
+a.ui-node:active .ui-node-circle,
+button.ui-node:active .ui-node-circle {
+  transform: translateY(1px) scale(0.98);
+}
+
+button.ui-node {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+a.ui-node:focus-visible,
+button.ui-node:focus-visible {
+  outline: 3px solid var(--blue-500);
+  outline-offset: 6px;
+  border-radius: 18px;
+}
+
+@keyframes ui-node-pulse {
+  0% {
+    box-shadow:
+      inset 0 3px 0 rgba(255, 255, 255, 0.35),
+      inset 0 -5px 0 rgba(0, 0, 0, 0.18),
+      0 6px 0 rgba(16, 14, 54, 0.28),
+      0 14px 22px -8px rgba(16, 14, 54, 0.55),
+      0 0 0 0 rgba(255, 200, 61, 0.8);
+  }
+  70% {
+    box-shadow:
+      inset 0 3px 0 rgba(255, 255, 255, 0.35),
+      inset 0 -5px 0 rgba(0, 0, 0, 0.18),
+      0 6px 0 rgba(16, 14, 54, 0.28),
+      0 14px 22px -8px rgba(16, 14, 54, 0.55),
+      0 0 0 16px rgba(255, 200, 61, 0);
+  }
+  100% {
+    box-shadow:
+      inset 0 3px 0 rgba(255, 255, 255, 0.35),
+      inset 0 -5px 0 rgba(0, 0, 0, 0.18),
+      0 6px 0 rgba(16, 14, 54, 0.28),
+      0 14px 22px -8px rgba(16, 14, 54, 0.55),
+      0 0 0 0 rgba(255, 200, 61, 0);
+  }
+}
+
+@media (max-width: 520px) {
+  .ui-node {
+    --node-size: 64px;
+    max-width: 150px;
+  }
+
+  .ui-node-lg {
+    --node-size: 76px;
+  }
+}

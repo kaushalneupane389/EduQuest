@@ -1,0 +1,66 @@
+/* Teacher home extras — moved from globals.css (legacy, replaced screen by screen in Phase 3) */
+.bank-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.bank-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.bank-emoji {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+
+.recent-questions {
+  padding-top: 0.9rem;
+  border-top: 1px dashed #e7e3f6;
+}
+
+.question-mini-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.question-mini-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+.mini-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+  margin-top: 0.42rem;
+  flex-shrink: 0;
+}
+
+.student-rank-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.student-rank-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px dashed #ece9f8;
+}
+
+.student-rank-item:last-child {
+  border-bottom: none;
+}

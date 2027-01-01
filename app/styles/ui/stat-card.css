@@ -1,0 +1,113 @@
+/* StatCard — big friendly number card (Level, XP, Coins).
+   Component: components/ui/StatCard.jsx   Tones: blue · gold · green · purple · navy */
+
+.ui-stat-card {
+  --stat-tone: var(--blue-500);
+  --stat-tone-soft: var(--blue-100);
+  --stat-tone-deep: var(--blue-600);
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-height: 132px;
+  padding: var(--space-5);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-card);
+  color: var(--ink);
+  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+}
+
+a.ui-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.ui-stat-card-top {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.ui-stat-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: var(--stat-tone-soft);
+  color: var(--stat-tone-deep);
+}
+
+.ui-stat-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.ui-stat-label {
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.ui-stat-value {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--navy-800);
+  letter-spacing: 0.01em;
+}
+
+.ui-stat-sub {
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.ui-stat-progress {
+  position: relative;
+  height: 12px;
+  margin-top: 0.15rem;
+  border-radius: var(--radius-pill);
+  background: var(--stat-tone-soft);
+  overflow: hidden;
+}
+
+.ui-stat-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--stat-tone) 0%, var(--stat-tone-deep) 100%);
+  transition: width var(--dur-slow) var(--ease-out);
+}
+
+.ui-stat-gold {
+  --stat-tone: var(--gold-500);
+  --stat-tone-soft: var(--gold-100);
+  --stat-tone-deep: var(--gold-600);
+}
+
+.ui-stat-green {
+  --stat-tone: var(--green-500);
+  --stat-tone-soft: var(--green-100);
+  --stat-tone-deep: var(--green-600);
+}
+
+.ui-stat-purple {
+  --stat-tone: var(--purple-600);
+  --stat-tone-soft: var(--purple-100);
+  --stat-tone-deep: var(--purple-700);
+}
+
+.ui-stat-navy {
+  --stat-tone: var(--navy-700);
+  --stat-tone-soft: var(--navy-100);
+  --stat-tone-deep: var(--navy-900);
+}

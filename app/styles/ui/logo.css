@@ -1,0 +1,35 @@
+/* Logo — art-driven brand lockup (logo-banner asset).
+   Component: components/ui/Logo.jsx */
+
+.ui-logo-link {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-sm);
+}
+
+.ui-logo {
+  display: block;
+  width: 220px;
+  max-width: 100%;
+  aspect-ratio: 1200 / 520;
+}
+
+.ui-logo-sm {
+  width: 156px;
+}
+
+.ui-logo-md {
+  width: 220px;
+}
+
+.ui-logo-lg {
+  width: 320px;
+}
+
+.ui-logo-link:hover .ui-logo {
+  transform: translateY(-1px);
+}
+
+.ui-logo {
+  transition: transform var(--dur-fast) var(--ease-out);
+}

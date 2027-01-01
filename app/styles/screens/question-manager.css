@@ -1,0 +1,339 @@
+/* Question manager — moved from globals.css (legacy, replaced screen by screen in Phase 3) */
+.qm-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.qm-stat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 10px rgba(27, 26, 75, 0.04);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.qm-stat-chip strong {
+  color: var(--ink);
+  font-weight: 900;
+}
+
+.qm-stat-forest {
+  background: #eefaf3;
+  border-color: #cdeeda;
+  color: #0b6b45;
+}
+
+.qm-stat-forest strong {
+  color: #0b6b45;
+}
+
+.qm-stat-kingdom {
+  background: #f1efff;
+  border-color: #dcd6ff;
+  color: #4a3bc0;
+}
+
+.qm-stat-kingdom strong {
+  color: #4a3bc0;
+}
+
+.qm-stat-custom {
+  background: #fff7e0;
+  border-color: #ffe6a8;
+  color: #8a5b00;
+}
+
+.qm-stat-custom strong {
+  color: #8a5b00;
+}
+
+.qm-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 430px) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.qm-form-card {
+  position: sticky;
+  top: 92px;
+  max-height: calc(100dvh - 112px);
+  overflow-y: auto;
+  padding: clamp(1.1rem, 2.2vw, 1.5rem);
+  scroll-margin-top: 92px;
+}
+
+.qm-form-card .card-head {
+  margin-bottom: 0.85rem;
+}
+
+/* The form column is narrow, so world and stage selects get a full row each. */
+.qm-form .qm-select-row {
+  grid-template-columns: 1fr;
+}
+
+.qm-form .form-group:last-of-type {
+  margin-bottom: 0.6rem;
+}
+
+.qm-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.qm-option-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.32rem 0.42rem;
+  border-radius: 16px;
+  border: 2px solid #ece9f8;
+  background: #fbfaff;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.qm-option-row.is-correct {
+  border-color: #9fe3c0;
+  background: #f1fbf6;
+}
+
+.qm-option-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border-radius: 12px;
+  border-color: transparent;
+  background: #fff;
+  font-size: 0.88rem;
+}
+
+.qm-option-input:focus {
+  border-color: #7d9bff;
+}
+
+.qm-correct-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  flex-shrink: 0;
+  min-width: 76px;
+  height: 42px;
+  padding: 0 0.55rem;
+  border-radius: 12px;
+  border: 2px solid #e2def4;
+  background: #fff;
+  color: var(--ink-soft);
+  font-size: 0.74rem;
+  font-weight: 900;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.qm-correct-btn:hover {
+  border-color: #9fe3c0;
+  color: #0b7a4d;
+}
+
+.qm-correct-btn.active {
+  background: #20b56b;
+  border-color: #20b56b;
+  color: #fff;
+  box-shadow: 0 6px 12px rgba(32, 181, 107, 0.22);
+}
+
+.qm-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
+}
+
+.qm-list-card {
+  min-width: 0;
+  padding: clamp(1.1rem, 2.2vw, 1.5rem);
+}
+
+.qm-list-card .card-head {
+  margin-bottom: 0.85rem;
+}
+
+.qm-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(120px, 0.8fr) minmax(110px, 0.6fr) auto;
+  gap: 0.55rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.qm-filters .input {
+  min-height: 44px;
+  border-radius: 13px;
+  font-size: 0.84rem;
+}
+
+.qm-filters .field-icon {
+  left: 0.8rem;
+}
+
+.qm-filters .has-icon {
+  padding-left: 2.4rem;
+}
+
+.qm-clear {
+  min-height: 44px;
+}
+
+.qm-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.qm-item {
+  padding: 1rem 1.05rem;
+  border-radius: 20px;
+  border: 1px solid #ece9f8;
+  background: #fdfcff;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.qm-item:hover {
+  border-color: #d6d0f2;
+  box-shadow: 0 10px 22px rgba(31, 26, 91, 0.06);
+}
+
+.qm-item-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.55rem;
+}
+
+.qm-item-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.qm-item-actions {
+  display: flex;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.qm-item-actions .icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+}
+
+.qm-edit-btn:hover {
+  border-color: #b9c8ff;
+  color: var(--primary);
+  background: #f4f7ff;
+}
+
+.qm-delete-btn:hover {
+  border-color: #ffc2c2;
+  color: #d43c4c;
+  background: #fff5f5;
+}
+
+.qm-prompt {
+  margin-bottom: 0.65rem;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.qm-answer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem 0.5rem;
+}
+
+.qm-answer {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  padding: 0.42rem 0.55rem;
+  border-radius: 12px;
+  background: #f7f6fd;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  line-height: 1.35;
+}
+
+.qm-answer > span:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.qm-answer.is-correct {
+  background: #eafaf2;
+  color: #0b6b45;
+  font-weight: 800;
+  box-shadow: inset 0 0 0 1px #bfeed6;
+}
+
+.qm-answer.is-correct .option-letter-sm {
+  background: #20b56b;
+  color: #fff;
+}
+
+.qm-answer.is-correct svg {
+  color: #16a36a;
+  flex-shrink: 0;
+}
+
+.qm-explanation {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 12px;
+  background: #fff9ec;
+  color: #7a5a16;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.qm-explanation svg {
+  flex-shrink: 0;
+  margin-top: 0.12rem;
+  color: #d98a0b;
+}
+
+.qm-more {
+  margin-top: 0.9rem;
+}
+
+.qm-more-count {
+  margin-left: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--ink-muted);
+}
+
+.qm-list-skeleton {
+  padding-top: 0.2rem;
+}

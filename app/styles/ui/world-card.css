@@ -1,0 +1,205 @@
+/* WorldCard — a game world (Science Forest / Math Kingdom) in two shapes:
+   variant="dashboard" (image on top, white body) and variant="adventure"
+   (full-bleed art with title, blurb and Play button on top).
+   Component: components/ui/WorldCard.jsx   Themes: forest · kingdom */
+
+.ui-world-card {
+  --world-tone: var(--green-500);
+  --world-tone-deep: var(--green-600);
+  --world-tone-soft: var(--green-100);
+  --world-tone-ink: #ffffff;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--surface-card);
+  color: var(--ink);
+  transition: transform var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+}
+
+.ui-world-card.ui-tone-math {
+  --world-tone: var(--purple-600);
+  --world-tone-deep: var(--purple-700);
+  --world-tone-soft: var(--purple-100);
+}
+
+/* ── Dashboard variant ──────────────────────────────────────────────────── */
+.ui-world-card-dash {
+  border: 2px solid var(--line);
+  box-shadow: var(--shadow-card);
+}
+
+.ui-world-card-dash:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.ui-world-card-dash .ui-world-card-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--world-tone-soft);
+}
+
+.ui-world-card-dash .ui-world-card-media .ui-art {
+  position: absolute;
+  inset: 0;
+}
+
+.ui-world-card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: var(--space-5);
+}
+
+.ui-world-card-title {
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--navy-800);
+}
+
+.ui-world-card-blurb {
+  font-size: var(--text-body);
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+
+.ui-world-card-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-top: 0.15rem;
+}
+
+.ui-world-card-bar {
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--world-tone-soft);
+  overflow: hidden;
+}
+
+.ui-world-card-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--world-tone);
+}
+
+.ui-world-card-progress-label {
+  font-size: var(--text-caption);
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.ui-world-card-cta {
+  margin-top: auto;
+  align-self: stretch;
+}
+
+.ui-world-card-dash .ui-world-card-cta {
+  margin-top: 0.6rem;
+}
+
+/* ── Adventure variant (Choose Your Adventure hub) ──────────────────────── */
+.ui-world-card-adventure {
+  min-height: 420px;
+  border: 4px solid rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-float);
+  justify-content: flex-end;
+}
+
+.ui-world-card-adventure:hover {
+  transform: translateY(-4px);
+}
+
+.ui-world-card-adventure .ui-world-card-art {
+  z-index: 0;
+}
+
+.ui-world-card-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(16, 14, 54, 0) 38%, rgba(16, 14, 54, 0.55) 66%, rgba(16, 14, 54, 0.9) 100%);
+  pointer-events: none;
+}
+
+.ui-world-card-adventure .ui-world-card-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: var(--space-6) var(--space-5) var(--space-6);
+  text-align: center;
+}
+
+.ui-world-card-adventure .ui-world-card-title {
+  font-size: var(--text-title-lg);
+  color: #ffffff;
+  text-shadow: 0 2px 0 rgba(16, 14, 54, 0.55);
+}
+
+.ui-world-card-adventure .ui-world-card-blurb {
+  max-width: 34ch;
+  color: rgba(255, 255, 255, 0.94);
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(16, 14, 54, 0.6);
+}
+
+.ui-world-card-adventure .ui-world-card-cta {
+  margin-top: 0.5rem;
+  min-width: 148px;
+}
+
+/* ── Shared chips over art ──────────────────────────────────────────────── */
+.ui-world-card-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background: rgba(16, 14, 54, 0.72);
+  color: var(--gold-500);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.ui-world-card-stars svg {
+  flex-shrink: 0;
+}
+
+.ui-world-card-dash .ui-world-card-stars {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
+}
+
+.ui-world-card-adventure > .ui-world-card-stars {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 2;
+}
+
+@media (max-width: 640px) {
+  .ui-world-card-adventure {
+    min-height: 340px;
+  }
+
+  .ui-world-card-adventure .ui-world-card-title {
+    font-size: 1.625rem;
+  }
+}

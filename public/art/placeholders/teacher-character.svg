@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800" role="img" aria-label="Placeholder for Teacher character (600 by 800)">
+  <defs>
+    <pattern id="hatch-teacher-character" width="21" height="21" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="21" stroke="#c9d2e6" stroke-width="1"/>
+    </pattern>
+  </defs>
+  
+  <rect x="10.5" y="10.5" width="579" height="779" rx="12" fill="none" stroke="#1fa94a" stroke-opacity="0.55" stroke-width="2" stroke-dasharray="18 11"/>
+  <rect x="196" y="16.8" width="208" height="15" rx="7.5" fill="#1fa94a"/>
+  <text x="300" y="27" text-anchor="middle" font-family="Verdana, Segoe UI, sans-serif" font-size="8" font-weight="700" letter-spacing="0.64" fill="#ffffff">PLACEHOLDER · CHARACTER CUT-OUT</text>
+  <text x="300" y="398" text-anchor="middle" font-family="Verdana, Segoe UI, sans-serif" font-size="23" font-weight="700" fill="#191850">Teacher character</text>
+  <text x="300" y="415" text-anchor="middle" font-family="Verdana, Segoe UI, sans-serif" font-size="10" font-weight="600" fill="#4c4a7a">teacher-character.webp · 600×800</text>
+  <text x="300" y="784.25" text-anchor="middle" font-family="Verdana, Segoe UI, sans-serif" font-size="10" font-weight="600" fill="#5c5b82" fill-opacity="0.85">Awaiting generated art · see docs/ART_ASSETS.md</text>
+</svg>

@@ -1,0 +1,68 @@
+/* BottomNav — phone navigation bar that replaces the sidebar under 1024px.
+   Component: components/ui/BottomNav.jsx   Prop static → inline (for previews) */
+
+.ui-bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--z-bottom-nav);
+  display: flex;
+  align-items: stretch;
+  justify-content: space-around;
+  gap: 0.2rem;
+  padding: 0.45rem 0.5rem calc(0.45rem + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -10px 30px rgba(25, 24, 80, 0.1);
+  backdrop-filter: blur(14px);
+}
+
+.ui-bottom-nav-static {
+  position: static;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+.ui-bottom-link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  min-width: 0;
+  min-height: 56px;
+  padding: 0.3rem 0.1rem;
+  border-radius: 14px;
+  color: var(--ink-muted);
+  font-family: var(--font-display);
+  font-size: clamp(0.7rem, 0.62rem + 0.25vw, 0.8rem);
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: center;
+  transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+
+/* Labels never spill into a neighbour: long names ellipsize instead. */
+.ui-bottom-link span {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ui-bottom-link svg {
+  flex-shrink: 0;
+}
+
+.ui-bottom-link:hover {
+  color: var(--navy-800);
+}
+
+.ui-bottom-link.is-active {
+  color: var(--blue-600);
+  background: var(--blue-100);
+}

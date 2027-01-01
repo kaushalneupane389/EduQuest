@@ -1,0 +1,114 @@
+/* StatPill — compact counter for the top bar (level, coins, stars).
+   Component: components/ui/StatPill.jsx   Tones: gold · blue · green · purple · white · navy */
+
+.ui-pill {
+  --pill-bg: #ffffff;
+  --pill-border: var(--line);
+  --pill-fg: var(--navy-800);
+  --pill-chip-bg: var(--surface-soft);
+  --pill-chip-fg: var(--blue-500);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--touch-min);
+  padding: 0.25rem 0.95rem 0.25rem 0.3rem;
+  border: 2px solid var(--pill-border);
+  border-radius: var(--radius-pill);
+  background: var(--pill-bg);
+  color: var(--pill-fg);
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: var(--shadow-pill);
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.ui-pill-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--pill-chip-bg);
+  color: var(--pill-chip-fg);
+}
+
+.ui-pill-chip svg {
+  width: 19px;
+  height: 19px;
+}
+
+.ui-pill-value {
+  font-size: 1.125rem;
+  letter-spacing: 0.01em;
+}
+
+.ui-pill-label {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin-left: 0.1rem;
+}
+
+a.ui-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-card);
+}
+
+.ui-pill-gold {
+  --pill-bg: #fff8e3;
+  --pill-border: #ffe3a0;
+  --pill-chip-bg: var(--gold-500);
+  --pill-chip-fg: #3a2606;
+}
+
+.ui-pill-blue {
+  --pill-bg: #eaf3ff;
+  --pill-border: #c9e0fd;
+  --pill-chip-bg: var(--blue-500);
+  --pill-chip-fg: #ffffff;
+}
+
+.ui-pill-green {
+  --pill-bg: var(--green-100);
+  --pill-border: #b9e6c8;
+  --pill-chip-bg: var(--green-500);
+  --pill-chip-fg: #ffffff;
+}
+
+.ui-pill-purple {
+  --pill-bg: var(--purple-100);
+  --pill-border: #d4c8f7;
+  --pill-chip-bg: var(--purple-600);
+  --pill-chip-fg: #ffffff;
+}
+
+.ui-pill-white {
+  --pill-bg: #ffffff;
+  --pill-border: var(--line);
+  --pill-chip-bg: var(--surface-soft);
+  --pill-chip-fg: var(--blue-500);
+}
+
+.ui-pill-navy {
+  --pill-bg: var(--navy-700);
+  --pill-border: rgba(255, 255, 255, 0.16);
+  --pill-chip-bg: var(--gold-500);
+  --pill-chip-fg: var(--navy-800);
+  --pill-fg: #ffffff;
+  box-shadow: none;
+}
+
+.ui-pill-navy .ui-pill-label {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.ui-pill-navy:focus-visible,
+.ui-pill-dark:focus-visible {
+  outline-color: var(--gold-500);
+}

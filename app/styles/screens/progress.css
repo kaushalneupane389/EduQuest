@@ -1,0 +1,385 @@
+/* Progress report — moved from globals.css (legacy, replaced screen by screen in Phase 3) */
+.report-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.4rem;
+  padding: clamp(1.2rem, 3vw, 1.8rem);
+}
+
+.report-profile {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  flex: 1 1 340px;
+  min-width: 0;
+}
+
+.report-profile h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.45rem, 2.6vw, 1.8rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.report-profile-meta {
+  margin-top: 0.2rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.report-xp {
+  margin-top: 0.7rem;
+  max-width: 420px;
+}
+
+.report-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  flex: 1 1 310px;
+  max-width: 440px;
+}
+
+.report-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.12rem;
+  text-align: center;
+  padding: 0.85rem 0.5rem;
+  border-radius: 20px;
+  background: #f8f7ff;
+  border: 1px solid #efecfb;
+}
+
+.report-stat-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 0.2rem;
+}
+
+.report-stat-games {
+  background: #e8edff;
+  color: var(--primary);
+}
+
+.report-stat-score {
+  background: #fff3c4;
+  color: #c07a00;
+}
+
+.report-stat-badges {
+  background: #ffe8ee;
+  color: #d94b76;
+}
+
+.report-stat strong {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.report-stat strong small {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.report-stat > span:last-child {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+.performance-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.2rem 1.6rem;
+  padding: 0.2rem 0 0.6rem;
+}
+
+.donut-wrap {
+  position: relative;
+  width: 176px;
+  height: 176px;
+  flex-shrink: 0;
+  margin: 0 auto;
+}
+
+.donut-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.donut-progress {
+  transition: stroke-dasharray 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.donut-center strong {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.donut-center span {
+  margin-top: 0.2rem;
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.performance-legend {
+  flex: 1 1 190px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 14px;
+  background: #f9f8ff;
+  border: 1px solid #f0eefb;
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.legend-dot-correct {
+  background: #20b56b;
+}
+
+.legend-dot-wrong {
+  background: #ff6b6b;
+}
+
+.legend-dot-total {
+  background: #7a52f4;
+}
+
+.legend-item strong {
+  display: block;
+  font-size: 0.98rem;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.legend-item span {
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.performance-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 16px;
+  background: #f2fbf6;
+  color: #0b6f48;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.performance-note svg {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.world-report-card {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.world-report-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 44px rgba(31, 26, 91, 0.12);
+}
+
+.world-report-media {
+  position: relative;
+  height: 168px;
+  background: #dfe6ff;
+}
+
+.world-report-emoji {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  font-size: 1.55rem;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 8px 18px rgba(15, 14, 52, 0.22);
+}
+
+.world-report-body {
+  padding: 1.1rem 1.25rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  flex: 1;
+}
+
+.world-report-body h3 {
+  font-family: var(--font-heading);
+  font-size: 1.38rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.world-report-body p {
+  margin-top: 0.15rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.world-report-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.world-report-stats > div {
+  text-align: center;
+  padding: 0.55rem 0.3rem;
+  border-radius: 14px;
+  background: #f9f8ff;
+  border: 1px solid #f0eefb;
+}
+
+.world-report-stats strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.world-report-stats strong small {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.world-report-stats span {
+  display: block;
+  margin-top: 0.12rem;
+  font-size: 0.64rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.badge-shelf {
+  padding: clamp(1.15rem, 2.6vw, 1.6rem);
+}
+
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.badge-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  min-height: 112px;
+  padding: 0.85rem;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: #faf9ff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.badge-card:hover {
+  transform: translateY(-3px);
+}
+
+.badge-card.earned {
+  border-color: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 10px 20px rgba(31, 26, 91, 0.08);
+}
+
+.badge-card.locked {
+  opacity: 0.72;
+  filter: grayscale(0.55);
+}
+
+.badge-emoji {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-size: 1.55rem;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.badge-card.locked .badge-emoji {
+  background: #efedf9;
+  color: #8f8db3;
+}
+
+.badge-name {
+  font-size: 0.88rem;
+  font-weight: 900;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.badge-desc {
+  margin-top: 0.1rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #55537a;
+}
+
+.badge-date {
+  margin-top: 0.25rem;
+  font-size: 0.66rem;
+  font-weight: 800;
+  color: var(--ink-muted);
+}

@@ -1,0 +1,158 @@
+/* WoodSign — painted wooden plank (and gold trophy plaque) for screen titles.
+   Component: components/ui/WoodSign.jsx   Variants: wood · trophy   Sizes: sm · md · lg */
+
+.ui-sign {
+  --sign-bg-1: #a5683b;
+  --sign-bg-2: var(--wood-500);
+  --sign-bg-3: var(--wood-600);
+  --sign-border: var(--wood-700);
+  --sign-edge: var(--wood-800);
+  --sign-fg: #ffffff;
+  --sign-fg-soft: #fbe9c8;
+  --sign-nail: #e7c59c;
+
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.9rem 2.4rem 1rem;
+  border: 3px solid var(--sign-border);
+  border-radius: 16px;
+  background:
+    repeating-linear-gradient(92deg, rgba(255, 255, 255, 0.045) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(88deg, rgba(0, 0, 0, 0.05) 0 1px, transparent 1px 26px),
+    linear-gradient(180deg, var(--sign-bg-1) 0%, var(--sign-bg-2) 46%, var(--sign-bg-3) 100%);
+  color: var(--sign-fg);
+  text-align: center;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -6px 0 rgba(0, 0, 0, 0.16),
+    0 8px 0 var(--sign-edge),
+    0 18px 28px -12px rgba(25, 24, 80, 0.45);
+  transform: rotate(-1.1deg);
+}
+
+.ui-sign-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+}
+
+.ui-sign-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.ui-sign-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 0 rgba(40, 20, 5, 0.45);
+}
+
+.ui-sign-sub {
+  font-size: var(--text-body);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--sign-fg-soft);
+  text-shadow: 0 1px 0 rgba(40, 20, 5, 0.4);
+}
+
+.ui-sign-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ui-sign-icon svg {
+  width: 1.9em;
+  height: 1.9em;
+}
+
+/* Nails in the top corners */
+.ui-sign-nail {
+  position: absolute;
+  top: 10px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff6e2 0%, var(--sign-nail) 45%, #6d4a22 100%);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+}
+
+.ui-sign-nail-l {
+  left: 12px;
+}
+
+.ui-sign-nail-r {
+  right: 12px;
+}
+
+/* ── Sizes ──────────────────────────────────────────────────────────────── */
+.ui-sign-sm {
+  padding: 0.6rem 1.6rem 0.65rem;
+  border-radius: 13px;
+  --sign-edge: 6px;
+}
+
+.ui-sign-sm .ui-sign-title {
+  font-size: 1.25rem;
+}
+
+.ui-sign-sm .ui-sign-sub {
+  font-size: 0.9375rem;
+}
+
+.ui-sign-sm .ui-sign-nail {
+  width: 8px;
+  height: 8px;
+  top: 7px;
+}
+
+.ui-sign-lg {
+  padding: 1.1rem 3rem 1.2rem;
+  border-radius: 20px;
+}
+
+/* ── Trophy plaque variant (gold, dark text) ────────────────────────────── */
+.ui-sign-trophy {
+  --sign-bg-1: #ffe08a;
+  --sign-bg-2: var(--gold-500);
+  --sign-bg-3: #f3b22a;
+  --sign-border: #b9791a;
+  --sign-edge: var(--gold-700);
+  --sign-fg: #3a2606;
+  --sign-fg-soft: #6b4708;
+  --sign-nail: #fff2c9;
+}
+
+.ui-sign-trophy .ui-sign-title {
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.ui-sign-trophy .ui-sign-sub {
+  text-shadow: none;
+}
+
+@media (max-width: 520px) {
+  .ui-sign {
+    padding: 0.8rem 1.4rem 0.85rem;
+  }
+
+  .ui-sign-lg {
+    padding: 0.9rem 1.6rem 1rem;
+  }
+
+  .ui-sign-nail-l {
+    left: 8px;
+  }
+
+  .ui-sign-nail-r {
+    right: 8px;
+  }
+}

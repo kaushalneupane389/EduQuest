@@ -1,0 +1,166 @@
+/* Modal & toast — moved from globals.css (legacy, replaced screen by screen in Phase 3) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.1rem;
+  background: rgba(19, 18, 62, 0.55);
+  backdrop-filter: blur(6px);
+  animation: fadeIn 0.18s ease both;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 26px;
+  box-shadow: 0 30px 80px rgba(15, 14, 52, 0.35);
+  animation: popIn 0.24s cubic-bezier(0.22, 1.2, 0.36, 1) both;
+}
+
+.modal-sm {
+  max-width: 460px;
+}
+
+.modal-lg {
+  max-width: 760px;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.4rem 0.4rem;
+}
+
+.modal-head h3 {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.modal-body {
+  padding: 0.6rem 1.4rem 1rem;
+}
+
+.modal-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.7rem;
+  padding: 0.5rem 1.4rem 1.4rem;
+}
+
+.modal-text {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+
+.modal-quote {
+  margin-top: 0.9rem;
+  padding: 0.85rem 1rem;
+  border-radius: 16px;
+  background: #f7f5ff;
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.modal-quote strong {
+  font-size: 0.92rem;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.modal-quote span {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+.toast-stack {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 110;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: min(380px, calc(100vw - 2rem));
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 16px 36px rgba(23, 22, 75, 0.18);
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--ink);
+  animation: toastIn 0.28s cubic-bezier(0.22, 1.2, 0.36, 1) both;
+}
+
+.toast > svg {
+  flex-shrink: 0;
+}
+
+.toast > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.toast > button {
+  border: none;
+  background: transparent;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--ink-soft);
+  flex-shrink: 0;
+}
+
+.toast > button:hover {
+  background: #f1effb;
+}
+
+.toast-success {
+  border-left: 5px solid var(--leaf);
+}
+
+.toast-success > svg {
+  color: var(--leaf);
+}
+
+.toast-error {
+  border-left: 5px solid var(--coral);
+}
+
+.toast-error > svg {
+  color: #d43c4c;
+}
+
+.toast-info {
+  border-left: 5px solid var(--primary);
+}
+
+.toast-info > svg {
+  color: var(--primary);
+}

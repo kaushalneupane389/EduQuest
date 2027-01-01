@@ -1,0 +1,87 @@
+/* Class report — moved from globals.css (legacy, replaced screen by screen in Phase 3) */
+.report-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.search-field {
+  width: min(100%, 340px);
+}
+
+.class-table-head,
+.class-row {
+  display: grid;
+  grid-template-columns: minmax(200px, 1.6fr) 88px 120px 82px 92px 92px;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.class-table-head {
+  padding: 0.2rem 0.9rem 0.65rem;
+  border-bottom: 1px solid #f0eefb;
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.class-row {
+  padding: 0.7rem 0.9rem;
+  border-radius: 16px;
+  border-bottom: 1px solid #f5f3fc;
+  transition: background 0.16s ease;
+}
+
+.class-row:hover {
+  background: #faf9ff;
+}
+
+.class-grade {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.class-level {
+  min-width: 0;
+}
+
+.class-active {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.accuracy-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  min-width: 58px;
+  padding: 0.28rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.accuracy-good {
+  background: #e4f8ee;
+  color: #0b7a4d;
+}
+
+.accuracy-mid {
+  background: #fff3c4;
+  color: #8a5b00;
+}
+
+.accuracy-low {
+  background: #ffecec;
+  color: #b32f3d;
+}

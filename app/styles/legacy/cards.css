@@ -1,0 +1,357 @@
+/* Cards & inputs — moved from globals.css (legacy, replaced screen by screen in Phase 3) */
+.eq-card {
+  background: #fff;
+  border: 1px solid rgba(233, 230, 247, 0.95);
+  border-radius: 26px;
+  box-shadow: var(--shadow-md);
+}
+
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.card-title {
+  font-family: var(--font-heading);
+  font-size: 1.28rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.card-sub {
+  margin-top: 0.2rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.card-head-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: #eef1ff;
+  color: var(--primary);
+}
+
+.card-head-icon-green {
+  background: var(--leaf-soft);
+  color: var(--leaf);
+}
+
+.card-head-icon-gold {
+  background: #fff3c4;
+  color: #b47400;
+}
+
+.page-heading {
+  max-width: 760px;
+}
+
+.page-heading-row {
+  max-width: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.page-heading h1 {
+  margin-top: 0.35rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+
+.page-heading p {
+  margin-top: 0.45rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  max-width: 680px;
+}
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.95rem;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.section-sub {
+  margin-top: 0.2rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.section-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--primary);
+  white-space: nowrap;
+  transition: gap 0.18s ease, color 0.18s ease;
+}
+
+.section-link:hover {
+  gap: 0.5rem;
+  color: var(--primary-dark);
+}
+
+.mini-heading {
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 0.55rem;
+}
+
+.progress-track {
+  height: 9px;
+  border-radius: 999px;
+  background: #efedf9;
+  overflow: hidden;
+  margin-top: 0.45rem;
+}
+
+.progress-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #4d7dff, #7a52f4);
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.progress-track-blue {
+  background: #e8edff;
+}
+
+.progress-track-blue > span {
+  background: linear-gradient(90deg, #4d7dff, #6f8dff);
+}
+
+.progress-track-thin {
+  height: 6px;
+  margin-top: 0.3rem;
+  min-width: 70px;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.field-hint {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.field {
+  position: relative;
+}
+
+.field-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #8f8db3;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 1rem;
+  border-radius: 16px;
+  border: 2px solid #e6e3f5;
+  background: #fbfaff;
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.input::placeholder {
+  color: #a3a1c0;
+  font-weight: 600;
+}
+
+.input:hover {
+  border-color: #d5d1ef;
+}
+
+.input:focus {
+  border-color: #7d9bff;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(59, 108, 255, 0.13);
+}
+
+.input.has-icon {
+  padding-left: 2.85rem;
+}
+
+.input.has-trailing {
+  padding-right: 3rem;
+}
+
+.input.input-error {
+  border-color: #ff8b8b;
+  background: #fffafa;
+}
+
+.input.input-readonly {
+  background: #f4f3fb;
+  color: var(--ink-soft);
+  cursor: default;
+}
+
+.textarea {
+  min-height: 110px;
+  padding: 0.8rem 1rem;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.6rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235c5b82' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  cursor: pointer;
+}
+
+.field-trailing-btn {
+  position: absolute;
+  right: 0.4rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: #7b79a0;
+  display: grid;
+  place-items: center;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.field-trailing-btn:hover {
+  background: #efedfb;
+  color: var(--ink);
+}
+
+.field-error {
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #d43c4c;
+}
+
+.form-row-two,
+.form-grid-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+.form-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.8rem 0.95rem;
+  margin-bottom: 1rem;
+  border-radius: 14px;
+  background: #fff2f2;
+  border: 1px solid #ffd9d9;
+  color: #b32f3d;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.form-alert > span:first-child {
+  flex-shrink: 0;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.7rem;
+  padding: 3rem 1.5rem;
+}
+
+.empty-emoji {
+  font-size: 3.2rem;
+  line-height: 1;
+  margin-bottom: 0.2rem;
+}
+
+.empty-state h1,
+.empty-state h2 {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.empty-state p {
+  max-width: 460px;
+  color: var(--ink-soft);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.empty-inline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  text-align: center;
+  padding: 1.8rem 1rem;
+  color: var(--ink-soft);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.empty-inline > span[aria-hidden="true"] {
+  font-size: 2rem;
+}

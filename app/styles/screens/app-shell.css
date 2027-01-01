@@ -1,0 +1,343 @@
+/* App shell — moved from globals.css (legacy, replaced screen by screen in Phase 3) */
+.app-shell {
+  min-height: 100dvh;
+  background: var(--mist);
+}
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 40;
+  width: 262px;
+  padding: 1.4rem 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  color: #fff;
+  background: linear-gradient(180deg, #191850 0%, #221f6b 52%, #2c2382 100%);
+  box-shadow: 8px 0 30px rgba(19, 18, 66, 0.16);
+}
+
+.sidebar-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(2px);
+  opacity: 0.55;
+}
+
+.sidebar-orb-one {
+  width: 190px;
+  height: 190px;
+  top: -70px;
+  right: -70px;
+  background: radial-gradient(circle, rgba(122, 82, 244, 0.55), transparent 68%);
+}
+
+.sidebar-orb-two {
+  width: 220px;
+  height: 220px;
+  bottom: 60px;
+  left: -110px;
+  background: radial-gradient(circle, rgba(59, 108, 255, 0.35), transparent 68%);
+}
+
+.sidebar-top {
+  position: relative;
+  padding: 0.25rem 0.45rem 1.15rem;
+}
+
+.nav-section-label {
+  position: relative;
+  margin: 0.4rem 0 0.55rem;
+  padding: 0 0.7rem;
+  font-size: 0.66rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.44);
+}
+
+.sidebar-nav {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 48px;
+  padding: 0.65rem 0.8rem;
+  border-radius: 14px;
+  color: rgba(255, 255, 255, 0.76);
+  font-weight: 700;
+  font-size: 0.94rem;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.nav-link:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.09);
+  transform: translateX(2px);
+}
+
+.nav-link.active {
+  color: #1c1a53;
+  background: linear-gradient(135deg, #ffd863 0%, #ffbb34 100%);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.22);
+  font-weight: 800;
+}
+
+.nav-icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.sidebar-spacer {
+  flex: 1;
+  min-height: 1.2rem;
+}
+
+.side-tip {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 0 0.2rem 0.8rem;
+  padding: 0.8rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.side-tip-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: rgba(255, 200, 61, 0.2);
+  color: #ffd863;
+}
+
+.side-tip p {
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.side-profile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0 0.2rem 0.55rem;
+  padding: 0.7rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+}
+
+.side-name {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.side-role {
+  margin-top: 0.1rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.nav-logout {
+  position: relative;
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: left;
+}
+
+.nav-logout:hover {
+  background: rgba(255, 107, 107, 0.18);
+  color: #ffd5d5;
+}
+
+.app-main {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  min-width: 0;
+  margin-left: 262px;
+  background:
+    radial-gradient(circle at 96% 4%, rgba(255, 220, 130, 0.22) 0, transparent 24%),
+    radial-gradient(circle at 4% 96%, rgba(122, 82, 244, 0.1) 0, transparent 28%),
+    var(--mist);
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 76px;
+  padding: 0 clamp(1rem, 3vw, 2.2rem);
+  background: rgba(245, 244, 255, 0.86);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(224, 220, 245, 0.75);
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.topbar-mobile-logo {
+  display: none;
+}
+
+.topbar-hi {
+  font-family: var(--font-heading);
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.topbar-sub {
+  margin-top: 0.12rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0 0.75rem 0 0.4rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 10px rgba(27, 26, 75, 0.05);
+  font-size: 0.86rem;
+  font-weight: 900;
+  color: var(--ink);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+a.stat-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(27, 26, 75, 0.09);
+}
+
+.pill-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.pill-icon-coins {
+  background: #fff3c4;
+  color: #c07a00;
+}
+
+.pill-icon-star {
+  background: #fff3c4;
+  color: #c07a00;
+}
+
+.pill-icon-teacher {
+  background: #e4f8ee;
+  color: var(--leaf);
+}
+
+.topbar-avatar {
+  display: inline-flex;
+  border-radius: 50%;
+  transition: transform 0.16s ease;
+}
+
+.topbar-avatar:hover {
+  transform: translateY(-2px) scale(1.04);
+}
+
+.page-wrap {
+  flex: 1;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(1.1rem, 2.6vw, 2rem) clamp(1rem, 3vw, 2.2rem) 3rem;
+}
+
+.page-enter {
+  animation: fadeUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mobile-nav {
+  display: none;
+}
+
+.app-error-screen {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background:
+    radial-gradient(circle at 18% 18%, #fff0c2 0, transparent 34%),
+    radial-gradient(circle at 84% 80%, #e2ddff 0, transparent 38%),
+    var(--cream);
+}
+
+.app-error-card {
+  width: 100%;
+  max-width: 480px;
+  padding: 2.2rem 1.6rem;
+  text-align: center;
+}
+
+.app-error-icon {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.app-error-card h1 {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.app-error-card p {
+  color: var(--ink-soft);
+  font-weight: 600;
+  margin-bottom: 1.2rem;
+}

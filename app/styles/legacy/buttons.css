@@ -1,0 +1,156 @@
+/* Buttons & chips — moved from globals.css (legacy, replaced screen by screen in Phase 3) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0 1.35rem;
+  border-radius: 16px;
+  border: 2px solid transparent;
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 0.96rem;
+  line-height: 1.1;
+  white-space: nowrap;
+  text-align: center;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease,
+    border-color 0.18s ease, color 0.18s ease;
+  user-select: none;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-primary {
+  color: #fff;
+  background: linear-gradient(135deg, #4d7dff 0%, #2f5ff0 100%);
+  box-shadow: 0 10px 22px rgba(47, 95, 240, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.btn-primary:hover:not(:disabled) {
+  box-shadow: 0 14px 28px rgba(47, 95, 240, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.btn-success {
+  color: #fff;
+  background: linear-gradient(135deg, #2bc47b 0%, #12975e 100%);
+  box-shadow: 0 10px 22px rgba(22, 163, 106, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.btn-yellow {
+  color: #2b2352;
+  background: linear-gradient(135deg, #ffd863 0%, #ffb92e 100%);
+  box-shadow: 0 10px 22px rgba(255, 185, 46, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.btn-white {
+  background: #fff;
+  color: var(--ink);
+  border-color: var(--line);
+  box-shadow: 0 4px 12px rgba(27, 26, 75, 0.06);
+}
+
+.btn-white:hover:not(:disabled) {
+  border-color: #cbc6f0;
+  box-shadow: 0 8px 18px rgba(27, 26, 75, 0.1);
+}
+
+.btn-glass {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(8px);
+}
+
+.btn-glass:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.btn-danger {
+  background: #fff0f0;
+  color: #d43c4c;
+  border-color: #ffd2d2;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #ffe3e3;
+}
+
+.btn-sm {
+  min-height: 40px;
+  padding: 0 0.95rem;
+  border-radius: 12px;
+  font-size: 0.86rem;
+}
+
+.btn-lg {
+  min-height: 56px;
+  padding: 0 1.7rem;
+  border-radius: 18px;
+  font-size: 1.04rem;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 2px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease,
+    background 0.18s ease;
+}
+
+.icon-btn:hover {
+  transform: translateY(-2px);
+  border-color: #cbc6f0;
+  box-shadow: 0 6px 14px rgba(27, 26, 75, 0.08);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.68rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.chip-level {
+  background: #fff3c4;
+  color: #8a5b00;
+}
+
+.chip-neutral {
+  background: #f1effb;
+  color: #55537e;
+}
+
+.chip-custom {
+  background: #e4f8ee;
+  color: #0b7a4d;
+}

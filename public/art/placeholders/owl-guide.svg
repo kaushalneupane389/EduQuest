@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" role="img" aria-label="Placeholder for Owl guide (optional) (800 by 800)">
+  <defs>
+    <pattern id="hatch-owl-guide" width="29" height="29" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="29" stroke="#c9d2e6" stroke-width="1"/>
+    </pattern>
+  </defs>
+  
+  <rect x="14" y="14" width="772" height="772" rx="16" fill="none" stroke="#d99a12" stroke-opacity="0.55" stroke-width="3" stroke-dasharray="24 15"/>
+  <rect x="189.5" y="25.2" width="421" height="51" rx="25.5" fill="#d99a12"/>
+  <text x="400" y="59.879999999999995" text-anchor="middle" font-family="Verdana, Segoe UI, sans-serif" font-size="27" font-weight="700" letter-spacing="2.16" fill="#ffffff">PLACEHOLDER · PROP</text>
+  <text x="400" y="408.55" text-anchor="middle" font-family="Verdana, Segoe UI, sans-serif" font-size="57" font-weight="700" fill="#191850">Owl guide (optional)</text>
+  <text x="400" y="466.35" text-anchor="middle" font-family="Verdana, Segoe UI, sans-serif" font-size="34" font-weight="600" fill="#4c4a7a">owl-guide.webp · 800×800</text>
+  
+</svg>

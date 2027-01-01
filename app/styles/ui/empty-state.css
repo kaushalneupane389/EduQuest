@@ -1,0 +1,69 @@
+/* EmptyState — friendly message plus one clear next step.
+   Component: components/ui/EmptyState.jsx   Tones: default · forest · kingdom */
+
+.ui-empty {
+  --empty-tone: var(--blue-500);
+  --empty-tone-soft: var(--blue-100);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  padding: clamp(1.5rem, 1rem + 2.5vw, 2.75rem) var(--space-5);
+  border: 2px dashed var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface-card);
+  color: var(--ink);
+  text-align: center;
+}
+
+.ui-empty-art {
+  width: 132px;
+  height: 132px;
+  margin-bottom: 0.25rem;
+}
+
+.ui-empty-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  margin-bottom: 0.25rem;
+  border-radius: 50%;
+  background: var(--empty-tone-soft);
+  color: var(--empty-tone);
+}
+
+.ui-empty-icon svg {
+  width: 40px;
+  height: 40px;
+}
+
+.ui-empty-title {
+  font-family: var(--font-display);
+  font-size: var(--text-title-sm);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--navy-800);
+}
+
+.ui-empty-message {
+  max-width: 44ch;
+  font-size: var(--text-body);
+  color: var(--ink-soft);
+}
+
+.ui-empty-action {
+  margin-top: 0.5rem;
+}
+
+.ui-empty-forest {
+  --empty-tone: var(--green-600);
+  --empty-tone-soft: var(--green-100);
+}
+
+.ui-empty-kingdom {
+  --empty-tone: var(--purple-600);
+  --empty-tone-soft: var(--purple-100);
+}

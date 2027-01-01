@@ -1,0 +1,50 @@
+/* Art — renders real illustrations when ready, labelled placeholders until then.
+   Component: components/ui/Art.jsx · Registry: lib/art.js */
+
+.ui-art {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #e9edf7;
+}
+
+.ui-art-fill {
+  position: absolute;
+  inset: 0;
+}
+
+.ui-art-contain {
+  background: transparent;
+}
+
+.ui-art-ratio-16x9 {
+  aspect-ratio: 16 / 9;
+}
+
+.ui-art-ratio-4x3 {
+  aspect-ratio: 4 / 3;
+}
+
+.ui-art-ratio-1x1 {
+  aspect-ratio: 1 / 1;
+}
+
+.ui-art-ratio-3x4 {
+  aspect-ratio: 3 / 4;
+}
+
+.ui-art-img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ui-art-cover .ui-art-img {
+  object-fit: cover;
+}
+
+.ui-art-contain .ui-art-img {
+  object-fit: contain;
+}
