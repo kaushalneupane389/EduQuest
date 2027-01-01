@@ -14,6 +14,7 @@ import {
   LoaderCircle,
   Map,
   RotateCcw,
+  Save,
   Sparkles,
   Star,
   Volume2,
@@ -22,9 +23,12 @@ import {
 } from "lucide-react";
 import LoadingScreen from "@/components/LoadingScreen";
 import Modal from "@/components/Modal";
+import SaveProgressModal from "@/components/SaveProgressModal";
 import { apiFetch } from "@/lib/client";
 import { getBadge, getDifficulty } from "@/lib/games";
 import { isSoundEnabled, playSound, setSoundEnabled } from "@/lib/sound";
+
+const GUEST_PROMPT_KEY = "eduquest_guest_prompt_seen";
 
 const CONFETTI_COLORS = ["#ffc83d", "#ff6b6b", "#3b6cff", "#20b56b", "#7a52f4", "#ff9f43"];
 const CONFETTI_PIECES = Array.from({ length: 26 }, (_, index) => ({
@@ -69,6 +73,30 @@ export default function QuizPlayer() {
   const [finishError, setFinishError] = useState("");
   const [showLeave, setShowLeave] = useState(false);
   const [soundOn, setSoundOn] = useState(true);
+  const [saveOpen, setSaveOpen] = useState(false);
+  const [savedGuest, setSavedGuest] = useState(null);
+  const [guestPromptDismissed, setGuestPromptDismissed] = useState(false);
+
+  // Guests are offered "Save my progress" once, after their first finished quest.
+  useEffect(() => {
+    if (phase !== "result") return;
+    try {
+      if (window.localStorage.getItem(GUEST_PROMPT_KEY) === "1") {
+        setGuestPromptDismissed(true);
+      }
+    } catch {
+      // Storage unavailable: the prompt simply shows for the first quest.
+    }
+  }, [phase]);
+
+  const dismissGuestPrompt = () => {
+    setGuestPromptDismissed(true);
+    try {
+      window.localStorage.setItem(GUEST_PROMPT_KEY, "1");
+    } catch {
+      // Ignore storage errors.
+    }
+  };
 
   const startedKeyRef = useRef("");
   const submittedRef = useRef(false);
@@ -299,6 +327,9 @@ export default function QuizPlayer() {
 
   if (phase === "result" && result) {
     const game = session?.game;
+    const showGuestPrompt = Boolean(
+      result.user?.isGuest && result.isFirstQuest && !guestPromptDismissed && !savedGuest,
+    );
     return (
       <div className="result-screen">
         {game ? (
@@ -418,6 +449,36 @@ export default function QuizPlayer() {
               : `You need ${result.passMark} correct answers to unlock the next stage. Give it another go — you can do it!`}
           </p>
 
+          {showGuestPrompt ? (
+            <div className="guest-save-prompt">
+              <div className="guest-save-prompt-copy">
+                <strong>Keep your stars!</strong>
+                <p>
+                  Save your progress with a free account so your XP, coins and badges are
+                  always here when you come back.
+                </p>
+              </div>
+              <div className="guest-save-prompt-actions">
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  onClick={() => setSaveOpen(true)}
+                >
+                  <Save size={18} /> Save my progress
+                </button>
+                <button type="button" className="btn btn-white" onClick={dismissGuestPrompt}>
+                  Later
+                </button>
+              </div>
+            </div>
+          ) : null}
+
+          {savedGuest ? (
+            <p className="guest-save-done" role="status">
+              <CheckCircle2 size={18} /> Progress saved! Log in any time as {savedGuest.email}.
+            </p>
+          ) : null}
+
           {finishError ? (
             <div className="form-alert" role="alert">
               <span aria-hidden="true">⚠️</span>
@@ -454,6 +515,24 @@ export default function QuizPlayer() {
             ) : null}
           </div>
         </div>
+
+        {result.user?.isGuest && !savedGuest ? (
+          <SaveProgressModal
+            open={saveOpen}
+            onClose={() => setSaveOpen(false)}
+            guest={result.user}
+            onSaved={(savedUser) => {
+              setSaveOpen(false);
+              setSavedGuest(savedUser);
+              setGuestPromptDismissed(true);
+              try {
+                window.localStorage.setItem(GUEST_PROMPT_KEY, "1");
+              } catch {
+                // Ignore storage errors.
+              }
+            }}
+          />
+        ) : null}
       </div>
     );
   }

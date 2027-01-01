@@ -182,6 +182,18 @@ export default function LeaderboardView() {
                 </span>
               </div>
             </section>
+          ) : data?.isGuest ? (
+            <section className="your-rank eq-card your-rank-guest">
+              <div className="your-rank-left">
+                <span className="your-rank-label">Guest</span>
+                <div>
+                  <p className="your-rank-name">Guests play for fun — the board is for saved accounts.</p>
+                  <p className="your-rank-meta">
+                    Tap <strong>Save my progress</strong> in the top bar to join the leaderboard.
+                  </p>
+                </div>
+              </div>
+            </section>
           ) : null}
 
           <section className="eq-card lb-table-card">

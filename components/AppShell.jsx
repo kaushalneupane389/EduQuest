@@ -22,6 +22,7 @@ import {
   LayoutDashboard,
   LogOut,
   PencilRuler,
+  Save,
   Settings,
   Sparkles,
   Star,
@@ -31,6 +32,8 @@ import {
 import Logo from "@/components/Logo";
 import Avatar from "@/components/Avatar";
 import LoadingScreen from "@/components/LoadingScreen";
+import SaveProgressModal from "@/components/SaveProgressModal";
+import LeaveGuestModal from "@/components/LeaveGuestModal";
 import { apiFetch } from "@/lib/client";
 import { formatNumber, getFirstName } from "@/lib/games";
 
@@ -85,6 +88,8 @@ export default function AppShell({ children }) {
   const [loadError, setLoadError] = useState("");
   const [toasts, setToasts] = useState([]);
   const toastId = useRef(0);
+  const [saveOpen, setSaveOpen] = useState(false);
+  const [leaveOpen, setLeaveOpen] = useState(false);
 
   const loadUser = useCallback(async () => {
     setStatus("loading");
@@ -130,6 +135,24 @@ export default function AppShell({ children }) {
     router.replace("/");
     router.refresh();
   }, [router]);
+
+  // Guests get a warning first: logging out throws their progress away.
+  const requestLogout = useCallback(() => {
+    if (user?.isGuest) {
+      setLeaveOpen(true);
+      return;
+    }
+    logout();
+  }, [user, logout]);
+
+  const handleGuestSaved = useCallback(
+    (savedUser) => {
+      setSaveOpen(false);
+      setUser(savedUser);
+      toast(`Progress saved! Welcome aboard, ${getFirstName(savedUser.name)}.`, "success");
+    },
+    [setUser, toast],
+  );
 
   const contextValue = useMemo(
     () => ({
@@ -229,12 +252,16 @@ export default function AppShell({ children }) {
             <div className="min-w-0">
               <p className="side-name">{user.name}</p>
               <p className="side-role">
-                {isTeacher ? "Teacher" : `${user.grade} · Lv. ${level.level}`}
+                {isTeacher
+                  ? "Teacher"
+                  : user.isGuest
+                    ? "Guest explorer"
+                    : `${user.grade} · Lv. ${level.level}`}
               </p>
             </div>
           </div>
 
-          <button type="button" className="nav-link nav-logout" onClick={logout}>
+          <button type="button" className="nav-link nav-logout" onClick={requestLogout}>
             <span className="nav-icon">
               <LogOut size={20} />
             </span>
@@ -255,12 +282,25 @@ export default function AppShell({ children }) {
                 <p className="topbar-sub">
                   {isTeacher
                     ? "Teacher workspace"
-                    : `${user.grade} · Student explorer`}
+                    : user.isGuest
+                      ? "Guest explorer · progress not saved yet"
+                      : `${user.grade} · Student explorer`}
                 </p>
               </div>
             </div>
 
             <div className="topbar-right">
+              {user.isGuest ? (
+                <button
+                  type="button"
+                  className="topbar-save"
+                  onClick={() => setSaveOpen(true)}
+                  aria-label="Save my progress"
+                >
+                  <Save size={17} aria-hidden="true" />
+                  <span className="topbar-save-text">Save my progress</span>
+                </button>
+              ) : null}
               {!isTeacher ? (
                 <Link
                   href="/progress"
@@ -346,6 +386,26 @@ export default function AppShell({ children }) {
           );
         })}
       </div>
+
+      {user.isGuest ? (
+        <>
+          <SaveProgressModal
+            open={saveOpen}
+            onClose={() => setSaveOpen(false)}
+            guest={user}
+            onSaved={handleGuestSaved}
+          />
+          <LeaveGuestModal
+            open={leaveOpen}
+            onClose={() => setLeaveOpen(false)}
+            onSave={() => {
+              setLeaveOpen(false);
+              setSaveOpen(true);
+            }}
+            onLeave={logout}
+          />
+        </>
+      ) : null}
     </AuthContext.Provider>
   );
 }

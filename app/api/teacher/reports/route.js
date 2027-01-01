@@ -8,9 +8,15 @@ export const GET = apiHandler(async () => {
   await requireTeacher();
   await connectDB();
 
-  const [students, rows, totalQuestions] = await Promise.all([
-    User.find({ role: "student" }).sort({ xp: -1, totalScore: -1, name: 1 }).lean(),
+  // Guests never show up in class reports or totals.
+  const students = await User.find({ role: "student", isGuest: { $ne: true } })
+    .sort({ xp: -1, totalScore: -1, name: 1 })
+    .lean();
+  const studentIds = students.map((student) => student._id);
+
+  const [rows, totalQuestions] = await Promise.all([
     Attempt.aggregate([
+      { $match: { userId: { $in: studentIds } } },
       {
         $group: {
           _id: "$userId",

@@ -55,6 +55,7 @@
 @import "./styles/screens/question-manager.css";
 @import "./styles/screens/settings.css";
 @import "./styles/screens/not-found.css";
+@import "./styles/screens/guest.css";
 
 /* Legacy animations + responsive overrides (must stay last) */
 @import "./styles/legacy/animations.css";

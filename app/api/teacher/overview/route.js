@@ -8,17 +8,23 @@ export const GET = apiHandler(async () => {
   const user = await requireTeacher();
   await connectDB();
 
+  // Guests are not part of the class: no names, no attempts in teacher stats.
+  const studentFilter = { role: "student", isGuest: { $ne: true } };
+  const studentIds = await User.find(studentFilter).distinct("_id");
+  const attemptFilter = { userId: { $in: studentIds } };
+
   const [totalQuestions, totalStudents, totalAttempts, accuracyRows, byGame, recentQuestions, topStudents] =
     await Promise.all([
       Question.countDocuments(),
-      User.countDocuments({ role: "student" }),
-      Attempt.countDocuments(),
+      User.countDocuments(studentFilter),
+      Attempt.countDocuments(attemptFilter),
       Attempt.aggregate([
+        { $match: attemptFilter },
         { $group: { _id: null, avg: { $avg: "$accuracy" } } },
       ]),
       Question.aggregate([{ $group: { _id: "$gameSlug", count: { $sum: 1 } } }]),
       Question.find().sort({ updatedAt: -1 }).limit(4).lean(),
-      User.find({ role: "student" })
+      User.find(studentFilter)
         .sort({ totalScore: -1, xp: -1, name: 1 })
         .limit(5)
         .lean(),

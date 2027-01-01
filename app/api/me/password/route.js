@@ -12,6 +12,12 @@ import { getClientKey, rateLimit } from "@/lib/rate-limit";
 
 export const POST = apiHandler(async (request) => {
   const current = await requireUser();
+  if (current.isGuest) {
+    throw new ApiError(
+      "Guest players don't have a password yet. Save your progress first to create one.",
+      400,
+    );
+  }
 
   const limit = rateLimit(`password:${getClientKey(request)}:${current.id}`, {
     limit: 6,

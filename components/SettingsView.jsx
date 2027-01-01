@@ -19,13 +19,23 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/components/AppShell";
 import Avatar from "@/components/Avatar";
+import SaveProgressModal from "@/components/SaveProgressModal";
+import LeaveGuestModal from "@/components/LeaveGuestModal";
 import { apiFetch } from "@/lib/client";
-import { AVATARS, formatDate } from "@/lib/games";
+import { AVATARS, formatDate, getFirstName } from "@/lib/games";
 import { isSoundEnabled, playSound, setSoundEnabled } from "@/lib/sound";
 
 export default function SettingsView() {
   const router = useRouter();
   const { user, setUser, logout, toast } = useAuth();
+  const [saveOpen, setSaveOpen] = useState(false);
+  const [leaveOpen, setLeaveOpen] = useState(false);
+
+  const handleGuestSaved = (savedUser) => {
+    setSaveOpen(false);
+    setUser(savedUser);
+    toast(`Progress saved! Welcome aboard, ${getFirstName(savedUser.name)}.`, "success");
+  };
 
   const [name, setName] = useState(user.name);
   const [avatar, setAvatar] = useState(user.avatar);
@@ -214,18 +224,26 @@ export default function SettingsView() {
                     <input
                       id="settings-email"
                       className="input has-icon input-readonly"
-                      value={user.email}
+                      value={user.email || "Not saved yet"}
                       readOnly
                       aria-readonly="true"
                     />
                   </div>
-                  <p className="field-hint mt-1">Login email can&apos;t be changed here.</p>
+                  <p className="field-hint mt-1">
+                    {user.isGuest
+                      ? "Save your progress to add an email and password."
+                      : "Login email can't be changed here."}
+                  </p>
                 </div>
               </div>
 
               <div className="settings-inline-info">
                 <span className="chip chip-neutral">
-                  {user.role === "teacher" ? "Teacher account" : `${user.grade} explorer`}
+                  {user.role === "teacher"
+                    ? "Teacher account"
+                    : user.isGuest
+                      ? "Guest explorer"
+                      : `${user.grade} explorer`}
                 </span>
                 <span className="chip chip-level">Level {user.level?.level || 1}</span>
                 <span className="chip chip-neutral">Joined {formatDate(user.createdAt)}</span>
@@ -245,6 +263,33 @@ export default function SettingsView() {
             </form>
           </section>
 
+          {user.isGuest ? (
+            <section className="eq-card settings-card guest-save-card">
+              <div className="card-head">
+                <div>
+                  <h2 className="card-title">Save my progress</h2>
+                  <p className="card-sub">You&apos;re playing as a guest on this device.</p>
+                </div>
+                <span className="card-head-icon card-head-icon-gold" aria-hidden="true">
+                  <Save size={20} />
+                </span>
+              </div>
+              <p className="guest-save-copy">
+                Create a free account and your stars, coins, badges and unlocked
+                stages come with you — on any device, any day.
+              </p>
+              <button
+                type="button"
+                className="btn btn-primary btn-lg btn-block"
+                onClick={() => setSaveOpen(true)}
+              >
+                <Save size={19} /> Save my progress
+              </button>
+              <p className="field-hint mt-3">
+                Free forever. Everything you have earned as a guest carries over.
+              </p>
+            </section>
+          ) : (
           <section className="eq-card settings-card">
             <div className="card-head">
               <div>
@@ -334,6 +379,7 @@ export default function SettingsView() {
               </div>
             </form>
           </section>
+          )}
         </div>
 
         <div className="stack-lg">
@@ -377,7 +423,11 @@ export default function SettingsView() {
             <div className="card-head">
               <div>
                 <h2 className="card-title">Account</h2>
-                <p className="card-sub">Signed in as {user.email}</p>
+                <p className="card-sub">
+                  {user.isGuest
+                    ? "Playing as a guest on this device"
+                    : `Signed in as ${user.email}`}
+                </p>
               </div>
               <span className="card-head-icon" aria-hidden="true">
                 <ShieldCheck size={20} />
@@ -389,7 +439,11 @@ export default function SettingsView() {
               <div className="min-w-0">
                 <p className="account-name">{user.name}</p>
                 <p className="account-role">
-                  {user.role === "teacher" ? "Teacher account" : `${user.grade} · Student`}
+                  {user.role === "teacher"
+                    ? "Teacher account"
+                    : user.isGuest
+                      ? "Guest explorer"
+                      : `${user.grade} · Student`}
                 </p>
               </div>
             </div>
@@ -397,15 +451,41 @@ export default function SettingsView() {
             <p className="account-note">
               {user.role === "teacher"
                 ? "Your question bank and class reports stay connected to this account."
-                : "Your stars, coins, badges, and quest progress are saved to this account."}
+                : user.isGuest
+                  ? "Your stars, coins and badges are only on this device. Save your progress to keep them."
+                  : "Your stars, coins, badges, and quest progress are saved to this account."}
             </p>
 
-            <button type="button" className="btn btn-danger btn-block" onClick={logout}>
+            <button
+              type="button"
+              className="btn btn-danger btn-block"
+              onClick={user.isGuest ? () => setLeaveOpen(true) : logout}
+            >
               <LogOut size={18} /> Log out of EduQuest
             </button>
           </section>
         </div>
       </div>
+
+      {user.isGuest ? (
+        <>
+          <SaveProgressModal
+            open={saveOpen}
+            onClose={() => setSaveOpen(false)}
+            guest={user}
+            onSaved={handleGuestSaved}
+          />
+          <LeaveGuestModal
+            open={leaveOpen}
+            onClose={() => setLeaveOpen(false)}
+            onSave={() => {
+              setLeaveOpen(false);
+              setSaveOpen(true);
+            }}
+            onLeave={logout}
+          />
+        </>
+      ) : null}
     </div>
   );
 }

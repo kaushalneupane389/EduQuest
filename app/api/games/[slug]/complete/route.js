@@ -170,6 +170,9 @@ export const POST = apiHandler(async (request, { params }) => {
       durationSec,
     });
 
+    // Used by the "Save my progress" prompt shown after a guest's first quest.
+    const attemptCount = await Attempt.countDocuments({ userId: user.id });
+
     const newlyUnlocked =
       passed && stageId < game.stages.length && previousUnlocked < stageId + 1;
     const nextStage =
@@ -196,6 +199,7 @@ export const POST = apiHandler(async (request, { params }) => {
       unlockedStage: newUnlocked,
       newBadges,
       durationSec,
+      isFirstQuest: attemptCount === 1,
       user: serializeUser(finalUser),
     };
 

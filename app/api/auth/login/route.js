@@ -1,6 +1,9 @@
+import { connectDB } from "@/lib/mongodb";
+import { User } from "@/lib/models";
 import {
   createSessionToken,
   findUserForLogin,
+  getSessionUser,
   serializeUser,
   setSessionCookie,
   verifyPassword,
@@ -8,6 +11,7 @@ import {
 import { ApiError, apiHandler, readJson } from "@/lib/api";
 import { loginSchema, validationError } from "@/lib/validation";
 import { getClientKey, rateLimit } from "@/lib/rate-limit";
+import { mergeGuestIntoAccount } from "@/lib/guest-server";
 
 export const POST = apiHandler(async (request) => {
   const body = await readJson(request);
@@ -32,14 +36,32 @@ export const POST = apiHandler(async (request) => {
   const user = await findUserForLogin(email);
   const valid = user ? await verifyPassword(password, user.passwordHash) : false;
   if (!user || !valid) {
+    // Wrong email or password: the guest on this device stays exactly as it was.
     throw new ApiError("Email or password is incorrect. Please try again.", 401);
   }
 
-  user.lastActiveAt = new Date();
-  await user.save();
+  // Logging in while playing as a guest carries the guest's progress over.
+  const current = await getSessionUser();
+  let merged = null;
+  if (current?.isGuest && current.id !== String(user._id) && user.role === "student") {
+    const result = await mergeGuestIntoAccount(current.id, user._id);
+    if (result) {
+      merged = {
+        xp: result.xp,
+        coins: result.coins,
+        badges: result.badges,
+        gamesMerged: result.gamesMerged,
+        attempts: result.attempts,
+      };
+    }
+  }
 
-  const token = await createSessionToken(user);
+  await connectDB();
+  await User.updateOne({ _id: user._id }, { $set: { lastActiveAt: new Date() } });
+  const fresh = merged ? await User.findById(user._id).lean() : user.toObject();
+
+  const token = await createSessionToken(fresh);
   await setSessionCookie(token);
 
-  return Response.json({ user: serializeUser(user) });
+  return Response.json({ user: serializeUser(fresh), merged });
 });

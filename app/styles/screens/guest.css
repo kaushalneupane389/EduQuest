@@ -1,0 +1,322 @@
+/* Guest mode UI — "Play now", "Save my progress", logout warning.
+   Phase 3 rebuilds these screens on components/ui; these rules retire with
+   the legacy auth / shell / settings / quiz-result styles. */
+
+/* ── Start page: one-tap Play now ──────────────────────────────────────── */
+.guest-cta {
+  margin-top: 1.15rem;
+  padding: 1rem;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #eef4ff 0%, #f6f8ff 100%);
+  border: 1px solid #d9e4fb;
+  text-align: center;
+}
+
+.guest-cta-note {
+  margin-bottom: 0.7rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+
+.guest-cta-note strong {
+  color: var(--navy);
+}
+
+.guest-cta-btn {
+  width: 100%;
+  min-height: 56px;
+  font-size: 1.12rem;
+  gap: 0.55rem;
+}
+
+.guest-cta-sub {
+  margin-top: 0.6rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.guest-cta .form-alert {
+  margin-top: 0.75rem;
+  margin-bottom: 0;
+  text-align: left;
+}
+
+.auth-or {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.05rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.auth-or::before,
+.auth-or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e4def8;
+}
+
+.auth-or + .auth-tabs {
+  margin-top: 0.85rem;
+}
+
+/* ── Top bar: Save my progress ─────────────────────────────────────────── */
+.topbar-save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 0.95rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 900;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 5px 0 var(--primary-dark), 0 8px 16px rgba(47, 123, 240, 0.25);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+}
+
+.topbar-save:hover {
+  background: #3b86f5;
+}
+
+.topbar-save:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--primary-dark), 0 3px 8px rgba(47, 123, 240, 0.25);
+}
+
+.topbar-save:focus-visible {
+  outline: 3px solid rgba(47, 123, 240, 0.4);
+  outline-offset: 2px;
+}
+
+/* ── Result screen: save prompt after the first quest ──────────────────── */
+.guest-save-prompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem 1.2rem;
+  margin-top: 1rem;
+  padding: 1rem 1.1rem;
+  border-radius: 20px;
+  background: #fff7de;
+  border: 1.5px solid #ffe1a1;
+  text-align: left;
+}
+
+.guest-save-prompt-copy {
+  flex: 1 1 260px;
+  min-width: 0;
+}
+
+.guest-save-prompt-copy strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.guest-save-prompt-copy p {
+  margin-top: 0.2rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.guest-save-prompt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.guest-save-done {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  border-radius: 16px;
+  background: #e6f8ec;
+  border: 1.5px solid #b7e8c7;
+  color: #126a2e;
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* ── Settings: guest card ──────────────────────────────────────────────── */
+.guest-save-copy {
+  margin-bottom: 1rem;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+/* ── Modal helpers ─────────────────────────────────────────────────────── */
+/* The action row stays visible while the form scrolls on small phones. */
+.modal-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  background: #fff;
+  border-radius: 0 0 26px 26px;
+  box-shadow: 0 -10px 18px rgba(25, 24, 80, 0.06);
+}
+
+/* Logout warning: Save my progress on top, full width; quiet logout below. */
+.modal-foot:has(.guest-leave-btn) {
+  flex-direction: column-reverse;
+  align-items: stretch;
+}
+
+.modal-foot:has(.guest-leave-btn) .btn {
+  flex: 0 0 auto;
+  width: 100%;
+}
+
+.modal-body .modal-text + .qm-form,
+.modal-body .form-alert + .qm-form {
+  margin-top: 0.9rem;
+}
+
+.modal-body .modal-text + .modal-text {
+  margin-top: 0.55rem;
+}
+
+.avatar-picker-sm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.avatar-picker-sm .avatar-choice {
+  width: 42px;
+  height: 42px;
+  font-size: 1.15rem;
+}
+
+.guest-modal-alt {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: 16px;
+  background: #fff4f4;
+  border: 1px solid #ffd5d5;
+  text-align: center;
+}
+
+.guest-modal-alt p {
+  margin-bottom: 0.65rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #8c2b30;
+}
+
+.guest-modal-alt-note {
+  margin-top: 1rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.link-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--primary);
+  font: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.guest-leave-btn {
+  color: #8c2b30;
+}
+
+/* ── Small screens ─────────────────────────────────────────────────────── */
+@media (max-width: 760px) {
+  .topbar-save {
+    flex: 0 0 auto;
+    width: 48px;
+    min-width: 48px;
+    min-height: 48px;
+    padding: 0;
+  }
+
+  /* Make room for the Save button on phones: the dashboard still shows coins. */
+  .topbar-right:has(.topbar-save) {
+    gap: 0.4rem;
+  }
+
+  .topbar-right:has(.topbar-save) .stat-coins {
+    display: none;
+  }
+
+  .topbar-right:has(.topbar-save) .stat-pill {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .topbar-save-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 520px) {
+  .guest-save-prompt-actions {
+    width: 100%;
+  }
+
+  .guest-save-prompt-actions .btn {
+    flex: 1 1 auto;
+    min-height: 48px;
+  }
+}
+
+/* Leaderboard: guest note in place of "your position" */
+.your-rank-guest .your-rank-left {
+  flex-wrap: wrap;
+}
+
+.your-rank-guest .your-rank-name {
+  font-size: 1rem;
+}
+
+/* Leaderboard: guest note in place of "your position" */
+.your-rank-guest .your-rank-left {
+  flex-wrap: wrap;
+}
+
+.your-rank-guest .your-rank-name {
+  font-size: 1rem;
+}

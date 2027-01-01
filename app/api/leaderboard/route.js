@@ -37,15 +37,15 @@ export const GET = apiHandler(async (request) => {
   let subtitle;
 
   if (scope === "teachers") {
-    filter = { role: "teacher" };
+    filter = { role: "teacher", isGuest: { $ne: true } };
     sort = { xp: -1, totalScore: -1, name: 1 };
     label = "Star Teachers";
     subtitle = "Mentors ranked by the points they earn guiding young explorers.";
   } else if (scope === "class") {
     filter =
       user.role === "student"
-        ? { role: "student", grade: user.grade }
-        : { role: "student" };
+        ? { role: "student", grade: user.grade, isGuest: { $ne: true } }
+        : { role: "student", isGuest: { $ne: true } };
     sort = { totalScore: -1, xp: -1, name: 1 };
     label = user.role === "student" ? `${user.grade} Class` : "All Classes";
     subtitle =
@@ -53,7 +53,9 @@ export const GET = apiHandler(async (request) => {
         ? "See how your classmates are doing — then cheer each other on!"
         : "Every student across your classes, ranked by quest score.";
   } else {
-    filter = { role: "student" };
+    // Guests earn stars and XP like everyone else, but only real accounts
+    // appear on the public leaderboard.
+    filter = { role: "student", isGuest: { $ne: true } };
     sort = { totalScore: -1, xp: -1, name: 1 };
     label = "Top Explorers";
     subtitle = "Every quest you finish helps you climb the leaderboard.";
@@ -68,9 +70,10 @@ export const GET = apiHandler(async (request) => {
   let currentUserEntry = entries.find((entry) => entry.isMe) || null;
 
   const eligibleForCurrentUser =
-    (scope === "teachers" && user.role === "teacher") ||
-    (scope === "students" && user.role === "student") ||
-    (scope === "class" && user.role === "student");
+    !user.isGuest &&
+    ((scope === "teachers" && user.role === "teacher") ||
+      (scope === "students" && user.role === "student") ||
+      (scope === "class" && user.role === "student"));
 
   if (!currentUserEntry && eligibleForCurrentUser) {
     const aheadFilter =
@@ -113,6 +116,7 @@ export const GET = apiHandler(async (request) => {
     subtitle,
     entries,
     currentUserEntry,
+    isGuest: Boolean(user.isGuest),
     total,
     scoreLabel: scope === "teachers" ? "Mentor points" : "Score",
   });

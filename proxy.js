@@ -12,27 +12,27 @@ const PROTECTED_PREFIXES = [
   "/teacher",
 ];
 
-async function hasValidSession(token) {
-  if (!token) return false;
+async function readSession(token) {
+  if (!token) return null;
   const secret = process.env.SESSION_SECRET;
-  if (!secret) return false;
+  if (!secret) return null;
   try {
-    await jwtVerify(token, new TextEncoder().encode(secret));
-    return true;
+    const { payload } = await jwtVerify(token, new TextEncoder().encode(secret));
+    return payload || {};
   } catch {
-    return false;
+    return null;
   }
 }
 
 export async function proxy(request) {
   const { pathname } = request.nextUrl;
   const token = request.cookies.get(SESSION_COOKIE)?.value;
-  const valid = await hasValidSession(token);
+  const session = await readSession(token);
   const isProtected = PROTECTED_PREFIXES.some(
     (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
   );
 
-  if (!valid) {
+  if (!session) {
     if (isProtected) {
       const response = NextResponse.redirect(new URL("/", request.url));
       if (token) response.cookies.delete(SESSION_COOKIE);
@@ -46,7 +46,17 @@ export async function proxy(request) {
     return NextResponse.next();
   }
 
-  if (pathname === "/") {
+  // Teacher pages are for teacher accounts only (guests are students).
+  if (
+    (pathname === "/teacher" || pathname.startsWith("/teacher/")) &&
+    session.role !== "teacher"
+  ) {
+    return NextResponse.redirect(new URL("/dashboard", request.url));
+  }
+
+  // Guests keep access to the start page so they can log in and merge
+  // their progress into an existing account.
+  if (pathname === "/" && session.guest !== true) {
     return NextResponse.redirect(new URL("/dashboard", request.url));
   }
 
