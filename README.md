@@ -96,6 +96,31 @@ npm run start    # serve the production build → http://localhost:3000
 
 The login screen has one-tap **Student demo** and **Teacher demo** buttons that fill these in. Other seeded students (`emma@eduquest.app`, `noah@eduquest.app`, …) share the student password and exist to populate the leaderboard.
 
+### Guest mode
+
+Children can play without an account: the start screen's **Play now** button creates a guest
+(`isGuest: true`) with a friendly random nickname (e.g. "Happy Fox") and a random avatar, then
+goes straight to Choose Your Adventure — one tap, no typing.
+
+- Guest sessions last **180 days** and renew automatically while in use.
+- Guests earn XP, coins, stars and badges like everyone else, but are **not listed on the
+  leaderboard** and cannot reach teacher pages or APIs.
+- **Save my progress** (top bar · Settings · once after the first finished quest) converts the
+  same user record into a full account, so nothing is lost. Logging in while playing as a guest
+  merges the guest into that account: best stars/score/unlock per stage, the **higher** XP and
+  coins (never added), combined badges — and it is safe to run twice.
+- A guest who taps Log out gets a warning ("Save my progress" is the main button); logging out
+  anyway deletes the guest and their data.
+- If signup or login fails, the guest session and progress stay untouched.
+
+Two housekeeping commands:
+
+```bash
+npm run migrate:guest-index   # one-time: replaces the unique email index with a partial one
+npm run guests:cleanup        # list guests inactive for 180 days (dry run)
+npm run guests:cleanup:run    # actually delete them, with their progress/attempts
+```
+
 ---
 
 ## 🎮 How scoring works
@@ -143,7 +168,8 @@ public/images/               Original illustrations (hero, worlds, 404 owl)
 
 | Method & path | Purpose |
 | --- | --- |
-| `POST /api/auth/signup` · `login` · `logout` | Account creation, session start, session revocation |
+| `POST /api/auth/guest` · `GET /api/auth/session` | Start/resume a guest session, recognise the current visitor |
+| `POST /api/auth/signup` · `login` · `logout` | Account creation (also upgrades a guest), session start, session revocation |
 | `GET/PATCH /api/me` · `POST /api/me/password` | Current user, profile edits, password change |
 | `GET /api/dashboard` · `GET /api/progress` | Student home and report data |
 | `GET /api/games` · `GET /api/games/[slug]` | Game catalog and stage map state |
@@ -162,6 +188,8 @@ public/images/               Original illustrations (hero, worlds, 404 owl)
 - Each user document carries a `sessionVersion`; logging out or changing the password invalidates older cookies. A password change refreshes the cookie on the current device only.
 - In production (`NODE_ENV=production`) the cookie is marked `Secure`, so serve the app over HTTPS.
 - Students can only read and answer their own quiz runs; teacher endpoints require the `teacher` role.
+- Guests have no email or password; `email` is unique only among real accounts via a **partial
+  unique index** (`scripts/migrate-guest-index.mjs`). Guest creation is rate limited per IP.
 
 ---
 

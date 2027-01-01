@@ -299,7 +299,11 @@ a.stat-pill:hover {
 }
 
 .page-enter {
-  animation: fadeUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  /* Opacity only. A retained transform here (e.g. fadeUp's translateY) would
+     turn this wrapper into a containing block and pin position: fixed modals
+     rendered inside page content (Save progress / Leave warning) to the
+     scrolled page instead of the viewport. */
+  animation: fadeIn 0.32s ease both;
 }
 
 .mobile-nav {

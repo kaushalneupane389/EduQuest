@@ -27,7 +27,10 @@
 
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  /* Ends at transform: none on purpose: a retained transform would turn the
+     animated element into a containing block and break position: fixed
+     modals rendered inside it (e.g. on the scrolled Settings page). */
+  to { opacity: 1; transform: none; }
 }
 
 @keyframes popIn {
