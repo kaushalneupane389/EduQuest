@@ -9,10 +9,13 @@
   inset: 0 auto 0 0;
   z-index: 40;
   width: 262px;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
   padding: 1.4rem 1rem 1.1rem;
   display: flex;
   flex-direction: column;
-  overflow-y: auto;
+  overflow: hidden;
   color: #fff;
   background: linear-gradient(180deg, #191850 0%, #221f6b 52%, #2c2382 100%);
   box-shadow: 8px 0 30px rgba(19, 18, 66, 0.16);
@@ -44,6 +47,7 @@
 
 .sidebar-top {
   position: relative;
+  flex-shrink: 0;
   padding: 0.25rem 0.45rem 1.15rem;
 }
 
@@ -60,6 +64,7 @@
 
 .sidebar-nav {
   position: relative;
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   gap: 0.22rem;
@@ -107,6 +112,7 @@
 
 .side-tip {
   position: relative;
+  flex-shrink: 0;
   display: flex;
   align-items: flex-start;
   gap: 0.6rem;
@@ -137,6 +143,7 @@
 
 .side-profile {
   position: relative;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: 0.7rem;
@@ -165,6 +172,7 @@
 
 .nav-logout {
   position: relative;
+  flex-shrink: 0;
   width: 100%;
   border: none;
   background: transparent;
@@ -174,6 +182,54 @@
 .nav-logout:hover {
   background: rgba(255, 107, 107, 0.18);
   color: #ffd5d5;
+}
+
+@media (max-height: 760px) and (min-width: 1024px) {
+  .sidebar {
+    padding-top: 0.8rem;
+    padding-bottom: 0.65rem;
+  }
+
+  .sidebar-top {
+    padding-bottom: 0.65rem;
+  }
+
+  .nav-section-label {
+    margin-top: 0.2rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .nav-link {
+    min-height: 42px;
+    padding-top: 0.45rem;
+    padding-bottom: 0.45rem;
+  }
+
+  .sidebar-spacer {
+    min-height: 0.4rem;
+  }
+
+  .side-tip {
+    margin-bottom: 0.45rem;
+    padding: 0.6rem;
+  }
+
+  .side-profile {
+    margin-bottom: 0.35rem;
+    padding: 0.55rem;
+  }
+}
+
+@media (max-height: 580px) and (min-width: 1024px) {
+  .side-tip {
+    display: none;
+  }
+
+  .sidebar-nav .nav-link {
+    min-height: 38px;
+    padding-top: 0.3rem;
+    padding-bottom: 0.3rem;
+  }
 }
 
 .app-main {

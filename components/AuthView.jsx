@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   ArrowRight,
@@ -28,9 +29,8 @@ const INITIAL = {
   avatar: "fox",
 };
 
-export default function AuthView() {
+export default function AuthView({ initialMode = "login" }) {
   const router = useRouter();
-  const [mode, setMode] = useState("login");
   const [form, setForm] = useState(INITIAL);
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -40,7 +40,7 @@ export default function AuthView() {
   const [guestBusy, setGuestBusy] = useState(false);
   const [guestError, setGuestError] = useState("");
 
-  const isLogin = mode === "login";
+  const isLogin = initialMode === "login";
 
   // A guest can open this page to log in: their stars then join that account.
   useEffect(() => {
@@ -50,7 +50,6 @@ export default function AuthView() {
         if (!active) return;
         if (data?.user?.isGuest) {
           setExistingGuest(data.user);
-          setMode("login");
         }
       })
       .catch(() => {});
@@ -72,32 +71,12 @@ export default function AuthView() {
     }
   };
 
-  const switchMode = (nextMode) => {
-    if (nextMode === mode) return;
-    setMode(nextMode);
-    setFormError("");
-    setFieldErrors({});
-    setShowPassword(false);
-  };
-
   const update = (key) => (event) => {
     const value = event.target.value;
     setForm((current) => ({ ...current, [key]: value }));
     if (fieldErrors[key]) {
       setFieldErrors((current) => ({ ...current, [key]: undefined }));
     }
-  };
-
-  const fillDemo = (role) => {
-    setMode("login");
-    setFormError("");
-    setFieldErrors({});
-    setShowPassword(false);
-    setForm((current) => ({
-      ...current,
-      email: role === "student" ? "alex@eduquest.app" : "teacher@eduquest.app",
-      password: role === "student" ? "Quest1234!" : "Teach1234!",
-    }));
   };
 
   const handleSubmit = async (event) => {
@@ -166,7 +145,7 @@ export default function AuthView() {
         </div>
       </section>
 
-      <section className="auth-panel">
+      <section className={`auth-panel ${isLogin ? "auth-panel-login" : "auth-panel-signup"}`}>
         <div className="auth-card">
           <div className="auth-heading">
             <span className="eyebrow">{isLogin ? "Welcome back, explorer!" : "Your adventure starts here"}</span>
@@ -178,7 +157,8 @@ export default function AuthView() {
             </p>
           </div>
 
-          <div className="guest-cta">
+          {isLogin ? (
+            <div className="guest-cta">
             {existingGuest ? (
               <p className="guest-cta-note">
                 You&apos;re playing as <strong>{existingGuest.name}</strong>. Log in below and
@@ -213,32 +193,14 @@ export default function AuthView() {
                 <span>{guestError}</span>
               </div>
             ) : null}
-          </div>
+            </div>
+          ) : null}
 
-          <div className="auth-or" aria-hidden="true">
-            <span>or save your progress with an account</span>
-          </div>
-
-          <div className="auth-tabs" role="tablist" aria-label="Login or sign up">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={isLogin}
-              className={`auth-tab ${isLogin ? "active" : ""}`}
-              onClick={() => switchMode("login")}
-            >
-              Login
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={!isLogin}
-              className={`auth-tab ${!isLogin ? "active" : ""}`}
-              onClick={() => switchMode("signup")}
-            >
-              Sign Up
-            </button>
-          </div>
+          {isLogin ? (
+            <div className="auth-or" aria-hidden="true">
+              OR
+            </div>
+          ) : null}
 
           <div className="auth-form-card">
             {formError ? (
@@ -392,37 +354,13 @@ export default function AuthView() {
                 )}
               </button>
             </form>
-
-            {isLogin ? (
-              <div className="demo-box">
-                <div className="demo-box-head">
-                  <span>
-                    <Sparkles size={14} /> Just looking around?
-                  </span>
-                  <span className="demo-box-note">Fill a demo account</span>
-                </div>
-                <div className="demo-buttons">
-                  <button type="button" className="demo-btn" onClick={() => fillDemo("student")}>
-                    <span aria-hidden="true">🦊</span> Student demo
-                  </button>
-                  <button type="button" className="demo-btn" onClick={() => fillDemo("teacher")}>
-                    <span aria-hidden="true">🦉</span> Teacher demo
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <p className="auth-note">
-                Student accounts are created here. Teachers sign in with the
-                account invited by their school.
-              </p>
-            )}
           </div>
 
           <p className="auth-switch">
             {isLogin ? "New to EduQuest?" : "Already have an account?"}{" "}
-            <button type="button" onClick={() => switchMode(isLogin ? "signup" : "login")}>
-              {isLogin ? "Create a free account" : "Log in instead"}
-            </button>
+            <Link href={isLogin ? "/signup" : "/"}>
+              {isLogin ? "Create a new account" : "Log in"}
+            </Link>
           </p>
         </div>
       </section>
