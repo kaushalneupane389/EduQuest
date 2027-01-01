@@ -2,7 +2,7 @@
 
 A kid-friendly learning platform where students in Grades 1–6 explore **Science Forest** and **Math Kingdom**, answer timed quiz questions, earn XP, coins, stars and badges, and climb the leaderboard. Teachers manage the question bank and follow class progress from a dedicated workspace.
 
-Built with **Next.js 16 (App Router)** and **MongoDB Atlas (Mongoose)**, with a bright, responsive interface designed for children, parents, and teachers on phones, tablets, and desktops.
+Built with **Next.js 16 (App Router)** and **MongoDB Atlas (Mongoose)**, with a bright, responsive interface designed for children, parents, and teachers on phones, tablets, and desktops.   
 
 ---
 
