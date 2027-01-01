@@ -35,7 +35,11 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${fredoka.variable} ${nunito.variable}`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${fredoka.variable} ${nunito.variable}`}
+    >
       <body>{children}</body>
     </html>
   );

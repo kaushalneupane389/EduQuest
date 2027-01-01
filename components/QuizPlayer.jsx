@@ -306,7 +306,7 @@ export default function QuizPlayer() {
             src={game.image}
             alt=""
             fill
-            priority
+            preload
             sizes="100vw"
             className="result-bg"
           />
@@ -475,7 +475,7 @@ export default function QuizPlayer() {
         src={game.image}
         alt=""
         fill
-        priority
+        preload
         sizes="100vw"
         className="quiz-bg"
       />

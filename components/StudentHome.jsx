@@ -166,7 +166,7 @@ export default function StudentHome() {
         </div>
 
         <div className="grid gap-5 md:grid-cols-2">
-          {games.map((game) => {
+          {games.map((game, index) => {
             const buttonLabel = game.allCompleted
               ? "Review Quest"
               : game.completedCount > 0
@@ -179,6 +179,8 @@ export default function StudentHome() {
                     src={game.image}
                     alt={`${game.title} adventure world`}
                     fill
+                    loading="eager"
+                    fetchPriority={index === 0 ? "high" : "auto"}
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="game-card-image"
                   />

@@ -111,14 +111,15 @@ export default function GamesHub() {
       </section>
 
       <section className="grid gap-6 lg:grid-cols-2">
-        {games.map((game) => (
+        {games.map((game, index) => (
           <article key={game.slug} className="eq-card adventure-card">
             <div className="adventure-media">
               <Image
                 src={game.image}
                 alt={`${game.title} world illustration`}
                 fill
-                priority
+                loading="eager"
+                fetchPriority={index === 0 ? "high" : "auto"}
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="adventure-image"
               />

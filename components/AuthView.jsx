@@ -102,7 +102,7 @@ export default function AuthView() {
           src="/images/eduquest-hero.webp"
           alt="A young explorer pointing toward a magical storybook castle"
           fill
-          priority
+          preload
           sizes="(max-width: 980px) 100vw, 52vw"
           className="auth-hero-image"
         />

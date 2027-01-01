@@ -138,7 +138,7 @@ export default function StageMap() {
           src={game.image}
           alt={`${game.title} landscape`}
           fill
-          priority
+          preload
           sizes="100vw"
           className="stage-hero-image"
         />
